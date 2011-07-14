@@ -33,3 +33,33 @@ The ClientFramework uses a Fluent-style interface. Operations are constructed us
 * getData() - Begins an operation to get a ZNode's data. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
 * setData() - Begins an operation to set a ZNode's data. Call additional methods (version or background) and finalize the operation by calling forPath()
 * getChildren() - Begins an operation to get a ZNode's list of children ZNodes. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
+
+###Notifications  
+Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the ClientFramework instance using the addListener() method. The listener implements two methods:
+
+* eventReceived() - A background operation has completed or a watch has triggered. Examine the given event for details
+* clientClosedDueToError() - An unrecoverable error has occurred. The ClientFramework instance has been shut down
+
+###ClientEvent  
+The ClientEvent object is a super-set POJO that can hold every type of background notification and triggered watch. The useful fields of ClientEvent depend on the type of event which is exposed via the getType() method.
+
+_Event Type:_ CREATE  
+_Event Methods:_ getResultCode() and getPath()
+
+_Event Type:_ DELETE  
+_Event Methods:_ getResultCode() and getPath()
+
+_Event Type:_ EXISTS  
+_Event Methods:_ getResultCode(), getPath() and getStat()
+
+_Event Type:_ GET_DATA  
+_Event Methods:_ getResultCode(), getPath(), getStat() and getData()
+
+_Event Type:_ SET_DATA  
+_Event Methods:_ getResultCode(), getPath() and getStat()
+
+_Event Type:_ CHILDREN  
+_Event Methods:_ getResultCode(), getPath(), getStat(), getChildren()
+
+_Event Type:_ WATCHED  
+_Event Methods:_ getWatchedEvent()
