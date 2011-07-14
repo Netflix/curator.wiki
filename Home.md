@@ -68,7 +68,7 @@ _Event Methods:_ getWatchedEvent()
 Because a ZooKeeper cluster is a shared environment, it's vital that a namespace convention is observed so that various applications that use a given cluster don't use conflicting ZK paths.
 
 The ClientFramework has a concept of a "namespace". You set the namespace when creating a ClientFramework instance (via the Builder). The ClientFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  
-`ClientFramework    client = ClientFrameworkFactory.builder().namespace("MyApp") ... build();`
-`...`
-`String             actualPath = client.create().forPath("/test", data);`
-`System.out.println(actualPath);    // prints "/MyApp/test"`
+`ClientFramework    client = ClientFrameworkFactory.builder().namespace("MyApp") ... build();`  
+`...`  
+`String             actualPath = client.create().forPath("/test", data);`  
+`System.out.println(actualPath);    // prints "/MyApp/test"`  
