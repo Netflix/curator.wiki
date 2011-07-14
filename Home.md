@@ -70,5 +70,5 @@ Because a ZooKeeper cluster is a shared environment, it's vital that a namespace
 The ClientFramework has a concept of a "namespace". You set the namespace when creating a ClientFramework instance (via the Builder). The ClientFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  
 `ClientFramework    client = ClientFrameworkFactory.builder().namespace("MyApp") ... build();`  
 `...`  
-`String             actualPath = client.create().forPath("/test", data);`  
-`System.out.println(actualPath);    // prints "/MyApp/test"`  
+`client.create().forPath("/test", data);`  
+`// node was actually written to: "/MyApp/test"`  
