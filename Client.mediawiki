@@ -13,7 +13,7 @@ CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes cl
 ! Description
 |-
 |''Constructor''
-| Create a connection to a given ZooKeeper cluster. You can pass in an optional watcher. You must provide a [[#Retry Policy]]
+| Create a connection to a given ZooKeeper cluster. You can pass in an optional watcher. You must provide a Retry Policy.
 |-
 |getZooKeeper()
 |Returns the managed ZooKeeper instance. '''IMPORTANT NOTES:'''<br/>
@@ -33,7 +33,7 @@ CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes cl
 |Change the retry policy
 |-
 |newRetryLoop()
-|Allocate a new [[#Retry Loop]] - see details below
+|Allocate a new Retry Loop - see details below
 |}
 
 == Retry Loop ==
