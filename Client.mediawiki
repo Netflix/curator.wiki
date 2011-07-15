@@ -3,7 +3,7 @@ The Curator Client is a low-level API. It is strongly recommended that you use t
 
 == Background ==
 CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes client access to ZooKeeper much simpler and less error prone. It provides the following features:<br/>
-* Continuous connection management - ZooKeeper has many caveats regarding connection management (see the ZooKeeper FAQ for details). ZookeeperClient takes care of most of them automatically.
+* Continuous connection management - ZooKeeper has many caveats regarding connection management (see the ZooKeeper FAQ for details). CuratorZookeeperClient takes care of most of them automatically.
 * Operation retry utilities - a method for retrying operations is provided
 * Test ZooKeeper server - an in-process, self-contained ZooKeeper test server is provided that can be used for test cases and experimentation
 
@@ -92,4 +92,3 @@ Several retry policy implementations are provided (in the package <code>com.netf
 |RetryUntilElapsed
 |A retry policy that retries until a given amount of time elapses
 |}
-
