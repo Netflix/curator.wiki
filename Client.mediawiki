@@ -35,3 +35,23 @@ CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes cl
 |newRetryLoop()
 |Allocate a new [[#Retry Loop]] - see details below
 |}
+
+== Retry Loop ==
+For a variety of reasons, operations on a ZooKeeper cluster can fail. Best practices dictate that these operations should be retried. The Retry Loop mechanism provides the means to do this. <b>Every operation should be wrapped in a retry loop</b>. Here's the canonical usage:<br/>
+ <nowiki>
+RetryLoop retryLoop = client.newRetryLoop();
+while ( retryLoop.shouldContinue() )
+{
+    try
+    {
+        // perform your work
+        ZooKeeper      zk = client.getZookeeper();    // it's important to re-get the ZK instance as there may have been an error and the instance was re-created
+   
+        retryLoop.markComplete();
+    }
+    catch ( Exception e )
+    {
+        retryLoop.takeException(e);
+    }
+}
+</nowiki>
