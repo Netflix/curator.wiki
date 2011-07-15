@@ -1,11 +1,11 @@
 == What Is '''Curator'''? ==
-The Zookeeper ClientFramework is a high-level API that greatly simplifies using ZooKeeper. It adds many features that build on ZooKeeper and handles the complexity of managing connections to the ZooKeeper cluster and retrying operations. Some of the features are:
+The Curator Framework is a high-level API that greatly simplifies using ZooKeeper. It adds many features that build on ZooKeeper and handles the complexity of managing connections to the ZooKeeper cluster and retrying operations. Some of the features are:
 
 * Automatic connection management:
-** There are potential error cases that require ZooKeeper clients to recreate a connection and/or retry operations (documented here). The ClientFramework automatically and transparently (mostly) handles these cases.
+** There are potential error cases that require ZooKeeper clients to recreate a connection and/or retry operations (documented here). Curator automatically and transparently (mostly) handles these cases.
 * Cleaner API:
-** The ClientFramework simplifies the raw ZooKeeper methods, events, etc.
-** ClientFramework provides a modern, fluent interface
+** simplifies the raw ZooKeeper methods, events, etc.
+** provides a modern, fluent interface
 * Recipe implementations (see ZooKeeper Recipes):
 ** Leader election
 ** Shared lock
@@ -13,13 +13,13 @@ The Zookeeper ClientFramework is a high-level API that greatly simplifies using 
 ** Distributed Queue
 ** Distributed Priority Queue
 
-== Allocating a ClientFramework Instance ==
-ClientFramework are allocated using the ClientFrameworkFactory which provides both factory methods and a builder for creating instances. IMPORTANT: ClientFramework instances are fully thread-safe. You should share one ClientFramework per ZooKeeper cluster in your application.
+== Allocating a Curator Framework Instance ==
+CuratorFrameworks are allocated using the CuratorFrameworkFactory which provides both factory methods and a builder for creating instances. IMPORTANT: CuratorFramework instances are fully thread-safe. You should share one CuratorFramework per ZooKeeper cluster in your application.
 
-The factory methods (newClient()) provide a simplified way of creating an instance. The Builder gives control over all parameters. Once you have a ClientFramework instance, you must call the start() method. At the end of your application, you should call close().
+The factory methods (newClient()) provide a simplified way of creating an instance. The Builder gives control over all parameters. Once you have a CuratorFramework instance, you must call the start() method. At the end of your application, you should call close().
 
-== ClientFramework API ==
-The ClientFramework uses a Fluent-style interface. Operations are constructed using builders returned by the ClientFramework instance. When strung together, the methods form sentence-like statements. e.g.  <br/>
+== CuratorFramework API ==
+The CuratorFramework uses a Fluent-style interface. Operations are constructed using builders returned by the CuratorFramework instance. When strung together, the methods form sentence-like statements. e.g.  <br/>
 <code>client.create().forPath("/head", new byte[0]);                                                 </code><br/>
 <code>client.delete().inBackground().forPath("/head");                                               </code><br/>
 <code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]); </code><br/>
@@ -47,13 +47,13 @@ The ClientFramework uses a Fluent-style interface. Operations are constructed us
 |}
 
 == Notifications ==
-Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the ClientFramework instance using the addListener() method. The listener implements two methods:<br/>
+Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the CuratorFramework instance using the addListener() method. The listener implements two methods:<br/>
 {|
 |eventReceived()
 |A background operation has completed or a watch has triggered. Examine the given event for details
 |-
 |clientClosedDueToError()
-|An unrecoverable error has occurred. The ClientFramework instance has been shut down
+|An unrecoverable error has occurred. The CuratorFramework instance has been shut down
 |}
 
 == ClientEvent ==
@@ -88,8 +88,8 @@ The ClientEvent object is a super-set POJO that can hold every type of backgroun
 == Namespaces ==
 Because a ZooKeeper cluster is a shared environment, it's vital that a namespace convention is observed so that various applications that use a given cluster don't use conflicting ZK paths.
 
-The ClientFramework has a concept of a "namespace". You set the namespace when creating a ClientFramework instance (via the Builder). The ClientFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  <br/>
-<code>ClientFramework    client = ClientFrameworkFactory.builder().namespace("MyApp") ... build();</code><br/>
+The CuratorFramework has a concept of a "namespace". You set the namespace when creating a CuratorFramework instance (via the Builder). The CuratorFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  <br/>
+<code>CuratorFramework    client = CuratorFrameworkFactory.builder().namespace("MyApp") ... build();</code><br/>
 <code>…                                                                                           </code><br/>
 <code>client.create().forPath("/test", data);                                                     </code><br/>
 <code>// node was actually written to: "/MyApp/test"                                              </code><br/>
