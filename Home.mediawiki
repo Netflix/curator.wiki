@@ -20,18 +20,31 @@ The factory methods (newClient()) provide a simplified way of creating an instan
 
 == ClientFramework API ==
 The ClientFramework uses a Fluent-style interface. Operations are constructed using builders returned by the ClientFramework instance. When strung together, the methods form sentence-like statements. e.g.  <br/>
-<code>client.create().forPath("/head", new byte[0]);</code><br/>
-<code>client.delete().inBackground().forPath("/head");</code><br/>
-<code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]);</code><br/>
-<code>client.getData().watched().inBackground().forPath("/test");</code><br/>
+<code>client.create().forPath("/head", new byte[0]);                                                 </code><br/>
+<code>client.delete().inBackground().forPath("/head");                                               </code><br/>
+<code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]); </code><br/>
+<code>client.getData().watched().inBackground().forPath("/test");                                    </code><br/>
 
 == Methods: ==
-* create() - Begins a create operation. Call additional methods (mode or background) and finalize the operation by calling forPath()
-* delete() - Begins a delete operation. Call additional methods (version or background) and finalize the operation by calling forPath()
-* checkExists() - Begins an operation to check that a ZNode exists. Call additional methods (watch or background) and finalize the operation by calling forPath()
-* getData() - Begins an operation to get a ZNode's data. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
-* setData() - Begins an operation to set a ZNode's data. Call additional methods (version or background) and finalize the operation by calling forPath()
-* getChildren() - Begins an operation to get a ZNode's list of children ZNodes. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
+{|
+|create()
+|Begins a create operation. Call additional methods (mode or background) and finalize the operation by calling forPath()
+|-
+|delete()
+|Begins a delete operation. Call additional methods (version or background) and finalize the operation by calling forPath()
+|-
+|checkExists()
+|Begins an operation to check that a ZNode exists. Call additional methods (watch or background) and finalize the operation by calling forPath()
+|-
+|getData()
+|Begins an operation to get a ZNode's data. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
+|-
+|setData()
+|Begins an operation to set a ZNode's data. Call additional methods (version or background) and finalize the operation by calling forPath()
+|-
+|getChildren()
+|Begins an operation to get a ZNode's list of children ZNodes. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
+|}
 
 == Notifications ==
 Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the ClientFramework instance using the addListener() method. The listener implements two methods:<br/>
@@ -67,6 +80,6 @@ Because a ZooKeeper cluster is a shared environment, it's vital that a namespace
 
 The ClientFramework has a concept of a "namespace". You set the namespace when creating a ClientFramework instance (via the Builder). The ClientFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  <br/>
 <code>ClientFramework    client = ClientFrameworkFactory.builder().namespace("MyApp") ... build();</code><br/>
-<code>…</code><br/>
-<code>client.create().forPath("/test", data);</code><br/>
-<code>// node was actually written to: "/MyApp/test"</code><br/>
+<code>…                                                                                           </code><br/>
+<code>client.create().forPath("/test", data);                                                     </code><br/>
+<code>// node was actually written to: "/MyApp/test"                                              </code><br/>
