@@ -21,7 +21,7 @@ CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes cl
 * The managed ZooKeeper instance can change due to certain events. Do not hold on to the instance for long periods. Always get a fresh reference from getZooKeeper()
 |-
 |isConnected()
-|Returns true if the ZooKeeper client is currently connected (this can always changed due to errors)
+|Returns true if the ZooKeeper client is currently connected (this can always change due to errors)
 |-
 |blockUntilConnectedOrTimedOut()
 |A convenience method that blocks until the initial connection is successful or times out
@@ -70,7 +70,7 @@ As a convenience, RetryLoop has a static method that takes a Callable to perform
 </nowiki>
 
 
-Retry Policies
+== Retry Policies ==
 A retry policy is a mechanism to alter retry behavior. It is abstracted by the RetryPolicy interface which has one method:<br/>
 <code>public boolean      allowRetry(int retryCount, long elapsedTimeMs);</code><br/>
 Before a retry is attempted, allowRetry() is called with the current retry count and the elapsed time of the operation. If the policy allows it, the retry is attempted. If not, an exception is thrown.
