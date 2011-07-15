@@ -46,7 +46,7 @@ The CuratorFramework uses a Fluent-style interface. Operations are constructed u
 |Begins an operation to get a ZNode's list of children ZNodes. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()
 |}
 
-== Notifications ==
+==== Notifications ====
 Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the CuratorFramework instance using the addListener() method. The listener implements two methods:<br/>
 {|
 |eventReceived()
@@ -56,7 +56,7 @@ Notifications for background operations and watches are published via the Client
 |An unrecoverable error has occurred. The CuratorFramework instance has been shut down
 |}
 
-== ClientEvent ==
+==== ClientEvent ====
 The ClientEvent object is a super-set POJO that can hold every type of background notification and triggered watch. The useful fields of ClientEvent depend on the type of event which is exposed via the getType() method.
 
 {|
