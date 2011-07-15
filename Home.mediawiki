@@ -48,32 +48,42 @@ The ClientFramework uses a Fluent-style interface. Operations are constructed us
 
 == Notifications ==
 Notifications for background operations and watches are published via the ClientListener interface. You register listeners with the ClientFramework instance using the addListener() method. The listener implements two methods:<br/>
-* eventReceived() - A background operation has completed or a watch has triggered. Examine the given event for details
-* clientClosedDueToError() - An unrecoverable error has occurred. The ClientFramework instance has been shut down
+{|
+|eventReceived()
+|A background operation has completed or a watch has triggered. Examine the given event for details
+|-
+|clientClosedDueToError()
+|An unrecoverable error has occurred. The ClientFramework instance has been shut down
+|}
 
 == ClientEvent ==
 The ClientEvent object is a super-set POJO that can hold every type of background notification and triggered watch. The useful fields of ClientEvent depend on the type of event which is exposed via the getType() method.
 
-_Event Type:_ CREATE  
-_Event Methods:_ getResultCode() and getPath()
-
-_Event Type:_ DELETE  
-_Event Methods:_ getResultCode() and getPath()
-
-_Event Type:_ EXISTS  
-_Event Methods:_ getResultCode(), getPath() and getStat()
-
-_Event Type:_ GET_DATA  
-_Event Methods:_ getResultCode(), getPath(), getStat() and getData()
-
-_Event Type:_ SET_DATA  
-_Event Methods:_ getResultCode(), getPath() and getStat()
-
-_Event Type:_ CHILDREN  
-_Event Methods:_ getResultCode(), getPath(), getStat(), getChildren()
-
-_Event Type:_ WATCHED  
-_Event Methods:_ getWatchedEvent()
+{|
+! Event Type
+! Event Methods
+|-
+|CREATE  
+|getResultCode() and getPath()
+|-
+|DELETE  
+|getResultCode() and getPath()
+|-
+|EXISTS  
+|getResultCode(), getPath() and getStat()
+|-
+|GET_DATA  
+|getResultCode(), getPath(), getStat() and getData()
+|-
+|SET_DATA  
+|getResultCode(), getPath() and getStat()
+|-
+|CHILDREN  
+|getResultCode(), getPath(), getStat(), getChildren()
+|-
+|WATCHED  
+|getWatchedEvent()
+|}
 
 == Namespaces ==
 Because a ZooKeeper cluster is a shared environment, it's vital that a namespace convention is observed so that various applications that use a given cluster don't use conflicting ZK paths.
