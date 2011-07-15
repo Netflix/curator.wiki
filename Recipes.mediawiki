@@ -16,3 +16,12 @@ Shared locks in the Zookeeper Client Framework are provided by the <code>InterPr
 
 ''Usage''<br/>
 Allocate an InterProcessMutex passing in the ClientFramework instance and the ZNode path. To acquire the lock, call one of the acquire() methods. Once you have the lock, do your work and finally release the lock by calling release(). Note: InterProcessMutex instances are re-entrant.
+
+== Distributed Queue ==<br/>
+<br/>
+<blockquote>An implementation of the Distributed Queue ZK recipe. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.</blockquote>
+
+Distributed Queues in the Zookeeper Client Framework are provided by the <code>DistributedQueue</code> class. A specified path in ZooKeeper is used to hold the queued items. Any number of clients can add to and/or take items from the queue.
+
+''Usage''<br/>
+Allocate a DistributedQueue passing in the ClientFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
