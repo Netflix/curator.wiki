@@ -25,7 +25,7 @@ The CuratorFramework uses a Fluent-style interface. Operations are constructed u
 <code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]); </code><br/>
 <code>client.getData().watched().inBackground().forPath("/test");                                    </code><br/>
 
-==== Methods: ====
+==== Methods ====
 {|
 |create()
 |Begins a create operation. Call additional methods (mode or background) and finalize the operation by calling forPath()
