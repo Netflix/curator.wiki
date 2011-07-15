@@ -25,3 +25,14 @@ Distributed Queues in the Zookeeper Client Framework are provided by the <code>D
 
 ''Usage''<br/>
 Allocate a DistributedQueue passing in the ClientFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
+
+== Path Cache ==<br/>
+<br/>
+<blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
+
+Path caches in the Zookeeper Client Framework are provided by the <code>PathChildrenCache</code> class. Changes to the path are passed to registered PathChildrenCacheListener instances.
+
+''Usage''<br/>
+Allocate a PathChildrenCache passing in the ClientFramework instance and the ZNode path to watch. Register one or more listeners (optional) via the addListener() method. Call start() to begin watching. Call close() when done with the cache. At any time, call getCurrentData() to get the current list of children and their data and states. Whenever the state of the path changes, listeners are notified via their childEvent() methods, receiving a PathChildrenCacheEvent object.
+
+'''IMPORTANT:''' it's not possible for the cache to be absolutely consistent/coherent with the ZooKeeper cluster. Always use version numbers when mutating state.
