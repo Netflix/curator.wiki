@@ -38,10 +38,9 @@ CuratorZookeeperClient is a wrapper around ZooKeeper's Java client that makes cl
 
 == Retry Loop ==
 For a variety of reasons, operations on a ZooKeeper cluster can fail. Best practices dictate that these operations should be retried. The Retry Loop mechanism provides the means to do this. <b>Every operation should be wrapped in a retry loop</b>. Here's the canonical usage:<br/>
- <nowiki>
-RetryLoop retryLoop = client.newRetryLoop();
-while ( retryLoop.shouldContinue() )
-{
+ <nowiki>RetryLoop retryLoop = client.newRetryLoop();
+ while ( retryLoop.shouldContinue() )
+ {
     try
     {
         // perform your work
@@ -53,5 +52,44 @@ while ( retryLoop.shouldContinue() )
     {
         retryLoop.takeException(e);
     }
-}
+ }
 </nowiki>
+
+The Retry Loop maintains a count of retries and determines if a given error is retry-able. If an operation is a candidate for retrying, the Retry Policy is invoked to determine if the retry should proceed.
+
+As a convenience, RetryLoop has a static method that takes a Callable to perform a complete retry loop on. E.g.
+ <nowiki>RetryLoop.callWithRetry(client, new Callable<Void>()
+ {
+       @Override
+       public Void call() throws Exception
+       {
+           // do your work here - it will get retried if needed
+           return null;
+       }
+ });
+</nowiki>
+
+
+Retry Policies
+A retry policy is a mechanism to alter retry behavior. It is abstracted by the RetryPolicy interface which has one method:<br/>
+<code>public boolean      allowRetry(int retryCount, long elapsedTimeMs);</code><br/>
+Before a retry is attempted, allowRetry() is called with the current retry count and the elapsed time of the operation. If the policy allows it, the retry is attempted. If not, an exception is thrown.
+
+Several retry policy implementations are provided (in the package <code>com.netflix.curator.retry</code>):<br/>
+{|
+! Policy Name	
+! Descrption
+|-
+|ExponentialBackoffRetry
+|Retry policy that retries a set number of times with increasing sleep time between retries
+|-
+|RetryNTimes
+|Retry policy that retries a max number of times
+|-
+|RetryOneTime
+|A retry policy that retries only once
+|-
+|RetryUntilElapsed
+|A retry policy that retries until a given amount of time elapses
+|}
+
