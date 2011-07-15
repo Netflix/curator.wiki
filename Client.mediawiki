@@ -78,7 +78,7 @@ Before a retry is attempted, allowRetry() is called with the current retry count
 Several retry policy implementations are provided (in the package <code>com.netflix.curator.retry</code>):<br/>
 {|
 ! Policy Name	
-! Descrption
+! Description
 |-
 |ExponentialBackoffRetry
 |Retry policy that retries a set number of times with increasing sleep time between retries
