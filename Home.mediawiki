@@ -2,11 +2,11 @@
 The Curator Framework is a high-level API that greatly simplifies using ZooKeeper. It adds many features that build on ZooKeeper and handles the complexity of managing connections to the ZooKeeper cluster and retrying operations. Some of the features are:
 
 * Automatic connection management:
-** There are potential error cases that require ZooKeeper clients to recreate a connection and/or retry operations (documented here). Curator automatically and transparently (mostly) handles these cases.
+** There are potential error cases that require ZooKeeper clients to recreate a connection and/or retry operations. Curator automatically and transparently (mostly) handles these cases.
 * Cleaner API:
 ** simplifies the raw ZooKeeper methods, events, etc.
 ** provides a modern, fluent interface
-* Recipe implementations (see ZooKeeper Recipes):
+* Recipe implementations (see [[Recipes]]):
 ** Leader election
 ** Shared lock
 ** Path cache and watcher
@@ -25,7 +25,7 @@ The CuratorFramework uses a Fluent-style interface. Operations are constructed u
 <code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]); </code><br/>
 <code>client.getData().watched().inBackground().forPath("/test");                                    </code><br/>
 
-== Methods: ==
+==== Methods: ====
 {|
 |create()
 |Begins a create operation. Call additional methods (mode or background) and finalize the operation by calling forPath()
