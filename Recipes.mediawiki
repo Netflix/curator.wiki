@@ -3,39 +3,39 @@
 Per Wikipedia: 
 <blockquote>In distributed computing, leader election is the process of designating a single process as the organizer of some task distributed among several computers (nodes). Before the task is begun, all network nodes are unaware which node will serve as the "leader," or coordinator, of the task. After a leader election algorithm has been run, however, each node throughout the network recognizes a particular, unique node as the task leader.</blockquote>
 
-Leader Election in the Zookeeper Client Framework is provided by the <code>LeaderSelector</code> class. A specified path in ZooKeeper is specified to hold the leadership state. Any other process (or thread) can join in by using the same path. When a leader is selected, it is notified via a LeaderSelectorListener that is passed to the LeaderSelector constructor.
+Leader Election in the Curator [[Framework]] is provided by the <code>LeaderSelector</code> class. A specified path in ZooKeeper is specified to hold the leadership state. Any other process (or thread) can join in by using the same path. When a leader is selected, it is notified via a LeaderSelectorListener that is passed to the LeaderSelector constructor.
 
 ''Usage'' <br/>
-Allocate a LeaderSelector passing in the ClientFramework instance, the ZNode path and a listener and then call start(). When done, call close(). In the background, leadership elections will take place. If your instance is selected as leader, the takeLeadership() method of your listener will get called. takeLeadership() should not return until you are done with leadership - i.e. when takeLeadership() returns, your leadership is resigned and another leader will be elected.
+Allocate a LeaderSelector passing in the CuratorFramework instance, the ZNode path and a listener and then call start(). When done, call close(). In the background, leadership elections will take place. If your instance is selected as leader, the takeLeadership() method of your listener will get called. takeLeadership() should not return until you are done with leadership - i.e. when takeLeadership() returns, your leadership is resigned and another leader will be elected.
 
 == Shared Lock ==<br/>
 <br/>
 <blockquote>Fully distributed locks that are globally synchronous, meaning at any snapshot in time no two clients think they hold the same lock.</blockquote>
 
-Shared locks in the Zookeeper Client Framework are provided by the <code>InterProcessMutex</code> class. Locks are held on a specified path in ZooKeeper. Any other process that locks on the same path will get the mutex behavior.
+Shared locks in the Curator [[Framework]] are provided by the <code>InterProcessMutex</code> class. Locks are held on a specified path in ZooKeeper. Any other process that locks on the same path will get the mutex behavior.
 
 ''Usage''<br/>
-Allocate an InterProcessMutex passing in the ClientFramework instance and the ZNode path. To acquire the lock, call one of the acquire() methods. Once you have the lock, do your work and finally release the lock by calling release(). Note: InterProcessMutex instances are re-entrant.
+Allocate an InterProcessMutex passing in the CuratorFramework instance and the ZNode path. To acquire the lock, call one of the acquire() methods. Once you have the lock, do your work and finally release the lock by calling release(). Note: InterProcessMutex instances are re-entrant.
 
 == Distributed Queue ==<br/>
 <br/>
 <blockquote>An implementation of the Distributed Queue ZK recipe. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.</blockquote>
 
-Distributed Queues in the Zookeeper Client Framework are provided by the <code>DistributedQueue</code> class. A specified path in ZooKeeper is used to hold the queued items. Any number of clients can add to and/or take items from the queue.
+Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedQueue</code> class. A specified path in ZooKeeper is used to hold the queued items. Any number of clients can add to and/or take items from the queue.
 
 ''Usage''<br/>
-Allocate a DistributedQueue passing in the ClientFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
+Allocate a DistributedQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
 == Path Cache ==<br/>
 <br/>
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
 
-Path caches in the Zookeeper Client Framework are provided by the <code>PathChildrenCache</code> class. Changes to the path are passed to registered PathChildrenCacheListener instances.
+Path caches in the Curator [[Framework]] are provided by the <code>PathChildrenCache</code> class. Changes to the path are passed to registered PathChildrenCacheListener instances.
 
 ''Usage''<br/>
-Allocate a PathChildrenCache passing in the ClientFramework instance and the ZNode path to watch. Register one or more listeners (optional) via the addListener() method. Call start() to begin watching. Call close() when done with the cache. At any time, call getCurrentData() to get the current list of children and their data and states. Whenever the state of the path changes, listeners are notified via their childEvent() methods, receiving a PathChildrenCacheEvent object.
+Allocate a PathChildrenCache passing in the CuratorFramework instance and the ZNode path to watch. Register one or more listeners (optional) via the addListener() method. Call start() to begin watching. Call close() when done with the cache. At any time, call getCurrentData() to get the current list of children and their data and states. Whenever the state of the path changes, listeners are notified via their childEvent() methods, receiving a PathChildrenCacheEvent object.
 
 '''IMPORTANT:''' it's not possible for the cache to be absolutely consistent/coherent with the ZooKeeper cluster. Always use version numbers when mutating state.
 
 == Test Server ==
-In the utils package of the ZookeeperClient code, the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
+In the utils package of the [[Client]] code, the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
