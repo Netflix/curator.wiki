@@ -20,10 +20,11 @@ The factory methods (newClient()) provide a simplified way of creating an instan
 
 == CuratorFramework API ==
 The CuratorFramework uses a Fluent-style interface. Operations are constructed using builders returned by the CuratorFramework instance. When strung together, the methods form sentence-like statements. e.g.  <br/>
-<code>client.create().forPath("/head", new byte[0]);                                                 </code><br/>
-<code>client.delete().inBackground().forPath("/head");                                               </code><br/>
-<code>client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]); </code><br/>
-<code>client.getData().watched().inBackground().forPath("/test");                                    </code><br/>
+ <nowiki>client.create().forPath("/head", new byte[0]);
+ client.delete().inBackground().forPath("/head");
+ client.create().withMode(CreateMode.EPHEMERAL_SEQUENTIAL).forPath("/head/child", new byte[0]);
+ client.getData().watched().inBackground().forPath("/test");
+</nowiki>
 
 ==== Methods ====
 {|
@@ -89,7 +90,8 @@ The ClientEvent object is a super-set POJO that can hold every type of backgroun
 Because a ZooKeeper cluster is a shared environment, it's vital that a namespace convention is observed so that various applications that use a given cluster don't use conflicting ZK paths.
 
 The CuratorFramework has a concept of a "namespace". You set the namespace when creating a CuratorFramework instance (via the Builder). The CuratorFramework will then prepend the namespace to all paths when one of its APIs is called. i.e.  <br/>
-<code>CuratorFramework    client = CuratorFrameworkFactory.builder().namespace("MyApp") ... build();</code><br/>
-<code>…                                                                                           </code><br/>
-<code>client.create().forPath("/test", data);                                                     </code><br/>
-<code>// node was actually written to: "/MyApp/test"                                              </code><br/>
+ <nowiki>CuratorFramework    client = CuratorFrameworkFactory.builder().namespace("MyApp") ... build();
+ …
+ client.create().forPath("/test", data);
+ // node was actually written to: "/MyApp/test"
+</nowiki>
