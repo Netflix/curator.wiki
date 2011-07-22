@@ -17,6 +17,17 @@ Shared locks in the Curator [[Framework]] are provided by the <code>InterProcess
 ''Usage''<br/>
 Allocate an InterProcessMutex passing in the CuratorFramework instance and the ZNode path. To acquire the lock, call one of the acquire() methods. Once you have the lock, do your work and finally release the lock by calling release(). Note: InterProcessMutex instances are re-entrant.
 
+== Shared Semaphore ==<br/>
+<br/>
+<blockquote>A semaphore is a record of how many units of a particular resource are available, coupled with operations to safely (i.e. without race conditions) adjust that record as units are required or become free.</blockquote>
+
+Shared locks in the Curator [[Framework]] are provided by the <code>InterProcessSemaphore</code> class. Locks are held on a specified path in ZooKeeper. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases.
+
+''Usage''<br/>
+Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the ZNode path and the number of leases to allow. To acquire a lease, call one of the acquire() methods. Once you have a lease, do your work and finally release it by calling release().
+
+'''IMPORTANT:''' The number of leases in the semaphore is merely a convention maintained by the users of a given path. i.e. no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
+
 == Distributed Queue ==<br/>
 <br/>
 <blockquote>An implementation of the Distributed Queue ZK recipe. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.</blockquote>
