@@ -37,6 +37,15 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 ''Usage''<br/>
 Allocate a DistributedQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
+== Distributed Priority Queue ==<br/>
+<br/>
+<blockquote>An implementation of the Distributed Priority Queue ZK recipe.</blockquote>
+
+Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedPriorityQueue</code> class. Internally, it uses a DistributedQueue. The only difference is that you specify a priority when putting into the queue.
+
+''Usage''<br/>
+Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
+
 == Path Cache ==<br/>
 <br/>
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
