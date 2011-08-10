@@ -46,6 +46,12 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 ''Usage''<br/>
 Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
+== Distributed Atomic Counter ==<br/>
+<br/>
+<blockquote>A counter that attempts atomic increments. It first tries uses optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
+
+Allocate a DistributedAtomicCounter passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
+
 == Path Cache ==<br/>
 <br/>
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
