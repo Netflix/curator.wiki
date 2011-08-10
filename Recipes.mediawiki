@@ -48,7 +48,7 @@ Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a 
 
 == Distributed Atomic Counter ==<br/>
 <br/>
-<blockquote>A counter that attempts atomic increments. It first tries uses optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
+<blockquote>A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
 
 Allocate a DistributedAtomicCounter passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
 
