@@ -7,7 +7,8 @@ In distributed computing, leader election is the process of designating a single
 
 ## Usage
 ### Creating a LeaderSelector
-<code><pre>public LeaderSelector(CuratorFramework client,
+<code><pre>
+public LeaderSelector(CuratorFramework client,
                       String mutexPath,
                       LeaderSelectorListener listener)
 Parameters:
@@ -16,7 +17,8 @@ mutexPath - the path for this leadership group
 listener - listener
 </pre></code>
 
-<code><pre>public LeaderSelector(CuratorFramework client,
+<code><pre>
+public LeaderSelector(CuratorFramework client,
                       String mutexPath,
                       ThreadFactory threadFactory,
                       Executor executor,
@@ -27,4 +29,17 @@ mutexPath - the path for this leadership group
 threadFactory - factory to use for making internal threads
 executor - the executor to run in
 listener - listener
+</pre></code>
+
+### General Usage
+LeaderSelectors must be started:
+<code><pre>
+leaderSelector.start();
+</pre></code>
+Once started, the <code>takeLeadership()</code> of your listener will be called when you have leadership. This method should only return when leadership is being relinquished.
+
+When you are through with the LeaderSelector instance, you should call close:
+
+<code><pre>
+leaderSelector.close();
 </pre></code>
