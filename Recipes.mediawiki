@@ -68,7 +68,6 @@ Allocate a DistributedAtomicCounter passing in the CuratorFramework instance, a 
 
 See: '''[[Path Cache|Path Cache Details]]''' <br/>
 
-<br/>
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
 
 Path caches in the Curator [[Framework]] are provided by the <code>PathChildrenCache</code> class. Changes to the path are passed to registered PathChildrenCacheListener instances.
