@@ -41,6 +41,6 @@ true if a lease was acquired, false if not
 To release the acquired lease, call:
 <code><pre>
 public void release()
-             throws java.lang.Exception
+
 Release the lease held by this instance
 </pre></code>
