@@ -34,7 +34,7 @@ Returns:
 true if the mutex was acquired, false if not
 </pre></code>
 
-To release the mutext, call:
+To release the mutex, call:
 <code><pre>
 public void release()
 Perform one release of the mutex if the calling thread is the same thread that acquired it. If the 
