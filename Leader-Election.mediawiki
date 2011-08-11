@@ -7,14 +7,14 @@ In distributed computing, leader election is the process of designating a single
 
 == Usage ==<br/>
 === Creating a LeaderSelector ===<br/>
-<pre>public LeaderSelector(CuratorFramework client,
+ <nowiki>public LeaderSelector(CuratorFramework client,
                       String mutexPath,
                       LeaderSelectorListener listener)
-Parameters:
-client - the client
-mutexPath - the path for this leadership group
-listener - listener
-</pre>
+ Parameters:
+ client - the client
+ mutexPath - the path for this leadership group
+ listener - listener
+</nowiki>
 
 <pre>public LeaderSelector(CuratorFramework client,
                       String mutexPath,
