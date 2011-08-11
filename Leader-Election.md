@@ -1,13 +1,13 @@
-== Description ==<br/>
+## Description
 In distributed computing, leader election is the process of designating a single process as the organizer of some task distributed among several computers (nodes). Before the task is begun, all network nodes are unaware which node will serve as the "leader," or coordinator, of the task. After a leader election algorithm has been run, however, each node throughout the network recognizes a particular, unique node as the task leader.
 
-== Participating Classes ==<br/>
+## Participating Classes
 * LeaderSelector
 * LeaderSelectorListener
 
-== Usage ==<br/>
-=== Creating a LeaderSelector ===<br/>
-<tt>
+## Usage
+### Creating a LeaderSelector
+<code><pre>
 public LeaderSelector(CuratorFramework client,
                       String mutexPath,
                       LeaderSelectorListener listener)
@@ -15,18 +15,18 @@ Parameters:
 client - the client
 mutexPath - the path for this leadership group
 listener - listener
-</tt>
+</pre></code>
 
-<tt>
-public LeaderSelector(CuratorFramework client,<br/>
-                      String mutexPath,<br/>
-                      ThreadFactory threadFactory,<br/>
-                      Executor executor,<br/>
-                      LeaderSelectorListener listener)<br/>
-Parameters:<br/>
-client - the client<br/>
-mutexPath - the path for this leadership group<br/>
-threadFactory - factory to use for making internal threads<br/>
-executor - the executor to run in<br/>
-listener - listener<br/>
-</tt>
+<code><pre>
+public LeaderSelector(CuratorFramework client,
+                      String mutexPath,
+                      ThreadFactory threadFactory,
+                      Executor executor,
+                      LeaderSelectorListener listener)
+Parameters:
+client - the client
+mutexPath - the path for this leadership group
+threadFactory - factory to use for making internal threads
+executor - the executor to run in
+listener - listener
+</pre></code>
