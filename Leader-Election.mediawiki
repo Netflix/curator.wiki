@@ -16,11 +16,11 @@ In distributed computing, leader election is the process of designating a single
  listener - listener
 </nowiki>
 
-<pre>public LeaderSelector(CuratorFramework client,
-                      String mutexPath,
-                      ThreadFactory threadFactory,
-                      Executor executor,
-                      LeaderSelectorListener listener)
+<pre>public LeaderSelector(CuratorFramework client,<br/>
+                      String mutexPath,<br/>
+                      ThreadFactory threadFactory,<br/>
+                      Executor executor,<br/>
+                      LeaderSelectorListener listener)<br/>
 Parameters:
 client - the client
 mutexPath - the path for this leadership group
