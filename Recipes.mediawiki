@@ -11,7 +11,9 @@ Leader Election in the Curator [[Framework]] is provided by the <code>LeaderSele
 Allocate a LeaderSelector passing in the CuratorFramework instance, the ZNode path and a listener and then call start(). When done, call close(). In the background, leadership elections will take place. If your instance is selected as leader, the takeLeadership() method of your listener will get called. takeLeadership() should not return until you are done with leadership - i.e. when takeLeadership() returns, your leadership is resigned and another leader will be elected.
 
 == Shared Lock ==<br/>
-<br/>
+
+See: '''[[Shared Lock|Shared Lock Details]]''' <br/>
+
 <blockquote>Fully distributed locks that are globally synchronous, meaning at any snapshot in time no two clients think they hold the same lock.</blockquote>
 
 Shared locks in the Curator [[Framework]] are provided by the <code>InterProcessMutex</code> class. Locks are held on a specified path in ZooKeeper. Any other process that locks on the same path will get the mutex behavior.
@@ -20,7 +22,9 @@ Shared locks in the Curator [[Framework]] are provided by the <code>InterProcess
 Allocate an InterProcessMutex passing in the CuratorFramework instance and the ZNode path. To acquire the lock, call one of the acquire() methods. Once you have the lock, do your work and finally release the lock by calling release(). Note: InterProcessMutex instances are re-entrant.
 
 == Shared Semaphore ==<br/>
-<br/>
+
+See: '''[[Shared Semaphore|Shared Semaphore Details]]''' <br/>
+
 <blockquote>A semaphore is a record of how many units of a particular resource are available, coupled with operations to safely (i.e. without race conditions) adjust that record as units are required or become free.</blockquote>
 
 Shared locks in the Curator [[Framework]] are provided by the <code>InterProcessSemaphore</code> class. Locks are held on a specified path in ZooKeeper. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases.
@@ -31,7 +35,9 @@ Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the 
 '''IMPORTANT:''' The number of leases in the semaphore is merely a convention maintained by the users of a given path. i.e. no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
 
 == Distributed Queue ==<br/>
-<br/>
+
+See: '''[[Distributed Queue|Distributed Queue Details]]''' <br/>
+
 <blockquote>An implementation of the Distributed Queue ZK recipe. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.</blockquote>
 
 Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedQueue</code> class. A specified path in ZooKeeper is used to hold the queued items. Any number of clients can add to and/or take items from the queue.
@@ -40,7 +46,9 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 Allocate a DistributedQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
 == Distributed Priority Queue ==<br/>
-<br/>
+
+See: '''[[Distributed Priority Queue|Distributed Priority Queue Details]]''' <br/>
+
 <blockquote>An implementation of the Distributed Priority Queue ZK recipe.</blockquote>
 
 Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedPriorityQueue</code> class. Internally, it uses a DistributedQueue. The only difference is that you specify a priority when putting into the queue.
@@ -49,12 +57,17 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
 == Distributed Atomic Counter ==<br/>
-<br/>
+
+See: '''[[Distributed Atomic Counter|Distributed Atomic Counter Details]]''' <br/>
+
 <blockquote>A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
 
 Allocate a DistributedAtomicCounter passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
 
 == Path Cache ==<br/>
+
+See: '''[[Path Cache|Path Cache Details]]''' <br/>
+
 <br/>
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
 
