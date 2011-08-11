@@ -16,7 +16,7 @@ In distributed computing, leader election is the process of designating a single
  listener - listener
 </nowiki>
 
- <nowiki>public LeaderSelector(CuratorFramework client,<br/>
+ public LeaderSelector(CuratorFramework client,<br/>
                       String mutexPath,<br/>
                       ThreadFactory threadFactory,<br/>
                       Executor executor,<br/>
@@ -27,4 +27,3 @@ In distributed computing, leader election is the process of designating a single
  threadFactory - factory to use for making internal threads<br/>
  executor - the executor to run in<br/>
  listener - listener<br/>
-</nowiki>
