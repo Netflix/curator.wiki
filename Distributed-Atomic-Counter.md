@@ -42,5 +42,5 @@ promotedToLock - the arguments for the mutex promotion
     * <code>add()</code>
     * <code>subtract()</code>
 2. Examine the result AtomicValue:
-    * You **must** first check succeeded() which returns true if the operation succeeded. If false is returned, the operation failed and the atomic was not updated.
+    * You **must** first check <code>succeeded()</code> which returns true if the operation succeeded. If false is returned, the operation failed and the atomic was not updated.
     * If the operation succeeded, you can the value prior to the operation via <code>preValue()</code> and the value after the operation <code>postValue()</code>
