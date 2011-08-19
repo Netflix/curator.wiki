@@ -1,1 +1,52 @@
-TBD
+## Description
+An implementation of the Distributed Priority Queue ZK recipe.
+
+## Participating Classes
+* QueueBuilder
+* DistributedPriorityQueue
+
+## Usage
+### Creating a DistributedPriorityQueue
+<code><pre>
+public static <T> QueueBuilder<T> builder(CuratorFramework client,
+                                          QueueSerializer<T> serializer,
+                                          java.lang.String queuePath)
+Parameters:
+client - the curator client
+serializer - serializer to use for items
+queuePath - path to store queue
+</pre></code>
+
+<code><pre>
+QueueBuilder<MessageType>    builder = QueueBuilder.builder(client, serializer, path);
+... more builder method calls as needed ...
+DistributedPriorityQueue<MessageType queue = builder.buildPriorityQueue(minItemsBeforeRefresh);
+</pre></code>
+
+<code><pre>
+public DistributedPriorityQueue<T> buildPriorityQueue(int minItemsBeforeRefresh)
+Build a DistributedPriorityQueue from the current builder values.
+
+When the priority queue detects an item addition/removal, it will stop processing its current list of items and refresh the list. minItemsBeforeRefresh modifies this. It determines the minimum number of items from the active list that will get processed before a refresh.
+
+Due to a quirk in the way ZooKeeper notifies changes, the queue will get an item addition/remove notification after every item is processed. This can lead to poor performance. Set minItemsBeforeRefresh to the value your application can tolerate being out of sync.
+
+For example: if the queue sees 10 items to process, it will end up making 10 calls to ZooKeeper to check status. You can control this by setting minItemsBeforeRefresh to 10 (or more) and the queue will only refresh with ZooKeeper after 10 items are processed
+
+Parameters:
+minItemsBeforeRefresh - minimum items to process before refreshing the item list
+</pre></code>
+
+## General Usage
+The queue must be started via the <code>start()</code> method. Call <code>close()</code> when you are done with the queue.
+
+To add messages to the queue:
+<code><pre>
+queue.put(aMessage, priority);
+</pre></code>
+
+To retrieve messages from the queue:
+<code><pre>
+MessageType    message = queue.take();
+// IMPORTANT, take() blocks so it's best to do this in a thread
+</pre></code>
