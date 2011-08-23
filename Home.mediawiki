@@ -12,3 +12,28 @@ Curator is a set of Java libraries that make using [http://zookeeper.apache.org/
 |[[Recipes]]
 |Implementations of some of the common ZooKeeper "recipes". The implementations are built on top of the Curator Framework
 |}
+
+== Maven ==
+Curator binaries are published to Maven Central. The dependency specs are:
+
+Curator Client:
+ <dependency>
+  <groupId>com.netflix.curator</groupId>
+  <artifactId>curator-client</artifactId>
+  <version>''version-number''</version>
+ </dependency>
+
+Curator Framework:
+ <dependency>
+  <groupId>com.netflix.curator</groupId>
+  <artifactId>curator-framework</artifactId>
+  <version>''version-number''</version>
+ </dependency>
+
+
+Curator Recipes:
+ <dependency>
+  <groupId>com.netflix.curator</groupId>
+  <artifactId>curator-recipes</artifactId>
+  <version>''version-number''</version>
+ </dependency>
