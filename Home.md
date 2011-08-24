@@ -20,7 +20,7 @@ Curator Client:
 &lt;dependency>
     &lt;groupId>com.netflix.curator&lt;/groupId>
     &lt;artifactId>curator-client&lt;/artifactId>
-    &lt;version>version-number</version>
+    &lt;version>version-number&lt;/version>
 &lt;/dependency>
 </pre></code>
 
@@ -29,7 +29,7 @@ Curator Framework:
 &lt;dependency>
     &lt;groupId>com.netflix.curator&lt;/groupId>
     &lt;artifactId>curator-framework&lt;/artifactId>
-    &lt;version>version-number</version>
+    &lt;version>version-number&lt;/version>
 &lt;/dependency>
 </pre></code>
 
@@ -38,7 +38,7 @@ Curator Recipes:
 &lt;dependency>
     &lt;groupId>com.netflix.curator&lt;/groupId>
     &lt;artifactId>curator-recipes&lt;/artifactId>
-    &lt;version>version-number</version>
+    &lt;version>version-number&lt;/version>
 &lt;/dependency>
 </pre></code>
 
