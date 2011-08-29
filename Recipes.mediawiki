@@ -56,13 +56,13 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 ''Usage''<br/>
 Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
 
-== Distributed Atomic Counter ==<br/>
+== Distributed Atomic Long ==<br/>
 
-See: '''[[Distributed Atomic Counter|Distributed Atomic Counter Details]]''' <br/>
+See: '''[[Distributed Atomic Long|Distributed Atomic Long Details]]''' <br/>
 
 <blockquote>A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
 
-Allocate a DistributedAtomicCounter passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
+Allocate a DistributedAtomicLong passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
 
 == Path Cache ==<br/>
 
