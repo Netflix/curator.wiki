@@ -2,15 +2,15 @@
 A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment
 
 ## Participating Classes
-* DistributedAtomicCounter
+* DistributedAtomicLong
 * AtomicValue
 * PromotedToLock
 
 ## Usage
-### Creating a DistributedAtomicCounter
+### Creating a DistributedAtomicLong
 Optimistic mode only:
 <code><pre>
-public DistributedAtomicCounter(CuratorFramework client,
+public DistributedAtomicLong(CuratorFramework client,
                                 String counterPath,
                                 RetryPolicy retryPolicy)
 Creates the counter in optimistic mode only - i.e. the promotion to a mutex is not done
@@ -22,7 +22,7 @@ retryPolicy - the retry policy to use
 
 Mutex promotion mode:
 <code><pre>
-public DistributedAtomicCounter(CuratorFramework client,
+public DistributedAtomicLong(CuratorFramework client,
                                 String counterPath,
                                 RetryPolicy retryPolicy,
                                 PromotedToLock promotedToLock)
