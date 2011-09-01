@@ -16,6 +16,7 @@ In the utils package of the [[Client]] code, the <code>TestingServer</code> clas
 
 ## ZKPaths
 Various static methods to help with using ZooKeeper ZNode paths:
+
 * getNodeFromPath: Given a full path, return the node name. i.e. "/one/two/three" will return "three"
 * mkdirs: Make sure all the nodes in the path are created.
 * getSortedChildren: Return the children of the given path sorted by sequence number
