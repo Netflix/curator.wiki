@@ -38,7 +38,7 @@ Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the 
 <blockquote>A container that manages multiple locks as a single entity. When acquire() is called, all the locks are acquired. If that fails, any paths that were acquired are released. Similarly, when release() is called, all locks are released (failures are ignored).</blockquote>
 
 ''Usage''<br/>
-Allocate an InterProcessMultiLock passing in the CuratorFramework instance and either a list of paths or a list of locks. When <code>acquire</code> is called, each lock is acquired in order. If any fail, they subset that has been acquired is released. When <code>release</code> is called, all the locks are released in the reverse order that they were locked.
+Allocate an InterProcessMultiLock passing in the CuratorFramework instance and either a list of paths or a list of locks. When <code>acquire</code> is called, each lock is acquired in order. If any fail, the subset that has been acquired is released. When <code>release</code> is called, all the locks are released in the reverse order that they were locked.
 
 == Distributed Queue ==<br/>
 
