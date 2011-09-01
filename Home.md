@@ -11,6 +11,8 @@ Curator is a set of Java libraries that make using [Apache ZooKeeper](http://zoo
 <td>[[Framework]]</td><td>The Curator Framework is a high-level API that greatly simplifies using ZooKeeper. It adds many features that build on ZooKeeper and handles the complexity of managing connections to the ZooKeeper cluster and retrying operations.</td>
 </tr><tr valign="top">
 <td>[[Recipes]]</td><td>Implementations of some of the common ZooKeeper "recipes". The implementations are built on top of the Curator Framework</td>
+</tr><tr valign="top">
+<td>[[Utilities]]</td><td>Various utilities that are useful when using ZooKeeper.</td>
 </tr>
 </table>
 
