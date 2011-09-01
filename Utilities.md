@@ -14,6 +14,13 @@ Allocate a PathChildrenCache passing in the CuratorFramework instance and the ZN
 ## Test Server
 In the utils package of the [[Client]] code, the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
 
+## ZKPaths
+Various static methods to help with using ZooKeeper ZNode paths:
+* getNodeFromPath: Given a full path, return the node name. i.e. "/one/two/three" will return "three"
+* mkdirs: Make sure all the nodes in the path are created.
+* getSortedChildren: Return the children of the given path sorted by sequence number
+* makePath: Given a parent path and a child node, create a combined full path
+
 ## EnsurePath
 Utility to ensure that a particular path is created.
 The first time it is used, a synchronized call to <code>ZKPaths.mkdirs(ZooKeeper, String)</code> is made to ensure that the entire path has been created (with an empty byte array if needed). Subsequent calls with the instance are un-synchronized NOPs.
