@@ -34,6 +34,12 @@ Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the 
 
 '''IMPORTANT:''' The number of leases in the semaphore is merely a convention maintained by the users of a given path. i.e. no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
 
+== Multi-Shared Lock ==<br/>
+<blockquote>A container that manages multiple locks as a single entity. When acquire() is called, all the locks are acquired. If that fails, any paths that were acquired are released. Similarly, when release() is called, all locks are released (failures are ignored).</blockquote>
+
+''Usage''<br/>
+Allocate an InterProcessMultiLock passing in the CuratorFramework instance and either a list of paths or a list of locks. When <code>acquire</code> is called, each lock is acquired in order. If any fail, they subset that has been acquired is released. When <code>release</code> is called, all the locks are released in the reverse order that they were locked.
+
 == Distributed Queue ==<br/>
 
 See: '''[[Distributed Queue|Distributed Queue Details]]''' <br/>
