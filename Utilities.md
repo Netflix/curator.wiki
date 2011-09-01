@@ -16,7 +16,7 @@ In the utils package of the [[Client]] code, the <code>TestingServer</code> clas
 
 ## EnsurePath
 Utility to ensure that a particular path is created.
-The first time it is used, a synchronized call to ZKPaths.mkdirs(ZooKeeper, String) is made to ensure that the entire path has been created (with an empty byte array if needed). Subsequent calls with the instance are un-synchronized NOPs.
+The first time it is used, a synchronized call to <code>ZKPaths.mkdirs(ZooKeeper, String)</code> is made to ensure that the entire path has been created (with an empty byte array if needed). Subsequent calls with the instance are un-synchronized NOPs.
 
 Usage: 
 <code><pre>
