@@ -1,6 +1,6 @@
 ## Path Cache
 
-See: <b>[[Path Cache|Path Cache Details]]</b>
+See: <b>[[Path Cache]]</b>
 
 <blockquote>A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.</blockquote>
 
