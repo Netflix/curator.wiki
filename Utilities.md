@@ -38,4 +38,4 @@ ensurePath.ensure(zk);   // subsequent times are NOPs
 zk.create(nodePath, ...);
 </pre></code>
 
-*NOTE:* There's a method in the ClientFramework that returns an EnsurePath instance that is namespace aware.
+*NOTE:* There's a method in the [[CuratorFramework class|Framework]] that returns an EnsurePath instance that is namespace aware.
