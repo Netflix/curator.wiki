@@ -3,22 +3,26 @@ An implementation of the Distributed Priority Queue ZK recipe.
 
 ## Participating Classes
 * QueueBuilder
+* QueueConsumer
+* QueueSerializer
 * DistributedPriorityQueue
 
 ## Usage
 ### Creating a DistributedPriorityQueue
 <code><pre>
 public static <T> QueueBuilder<T> builder(CuratorFramework client,
+                                          QueueConsumer<T> consumer,
                                           QueueSerializer<T> serializer,
                                           java.lang.String queuePath)
 Parameters:
 client - the curator client
+consumer - message consumer
 serializer - serializer to use for items
 queuePath - path to store queue
 </pre></code>
 
 <code><pre>
-QueueBuilder<MessageType>    builder = QueueBuilder.builder(client, serializer, path);
+QueueBuilder<MessageType>    builder = QueueBuilder.builder(client, consumer, serializer, path);
 ... more builder method calls as needed ...
 DistributedPriorityQueue<MessageType queue = builder.buildPriorityQueue(minItemsBeforeRefresh);
 </pre></code>
@@ -45,8 +49,4 @@ To add messages to the queue:
 queue.put(aMessage, priority);
 </pre></code>
 
-To retrieve messages from the queue:
-<code><pre>
-MessageType    message = queue.take();
-// IMPORTANT, take() blocks so it's best to do this in a thread
-</pre></code>
+The consumer will get called as messages arrive.
