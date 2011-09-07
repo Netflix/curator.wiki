@@ -39,3 +39,9 @@ zk.create(nodePath, ...);
 </pre></code>
 
 *NOTE:* There's a method in the [[CuratorFramework class|Framework]] that returns an EnsurePath instance that is namespace aware.
+
+## BlockingQueueConsumer
+
+See: <b>[[DistributedQueue]]</b> and <b>[[DistributedPriorityQueue]]</b>
+
+A queue consumer that provides behavior similar to a the JDK's BlockingQueue. 
