@@ -49,7 +49,7 @@ See: '''[[Distributed Queue|Distributed Queue Details]]''' <br/>
 Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedQueue</code> class. A specified path in ZooKeeper is used to hold the queued items. Any number of clients can add to and/or take items from the queue.
 
 ''Usage''<br/>
-Allocate a DistributedQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
+Allocate a DistributedQueue passing in the CuratorFramework instance, a message consumer, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). 
 
 == Distributed Priority Queue ==<br/>
 
@@ -60,7 +60,7 @@ See: '''[[Distributed Priority Queue|Distributed Priority Queue Details]]''' <br
 Distributed Queues in the Curator [[Framework]] are provided by the <code>DistributedPriorityQueue</code> class. Internally, it uses a DistributedQueue. The only difference is that you specify a priority when putting into the queue.
 
 ''Usage''<br/>
-Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close(). You can then use the various put() and take() methods. 
+Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a message consumer, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close().
 
 == Distributed Atomic Long ==<br/>
 
