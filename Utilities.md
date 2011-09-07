@@ -42,6 +42,6 @@ zk.create(nodePath, ...);
 
 ## BlockingQueueConsumer
 
-See: <b>[[DistributedQueue]]</b> and <b>[[DistributedPriorityQueue]]</b>
+See: <b>[[DistributedQueue|Distributed-Queue]]</b> and <b>[[DistributedPriorityQueue|Distributed-Priority-Queue]]</b>
 
 A queue consumer that provides behavior similar to a the JDK's BlockingQueue. 
