@@ -49,4 +49,4 @@ To add messages to the queue:
 queue.put(aMessage, priority);
 </pre></code>
 
-The consumer will get called as messages arrive.
+The consumer (<code>QueueConsumer.consumeMessage()</code>) will get called as messages arrive.
