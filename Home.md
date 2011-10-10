@@ -16,6 +16,9 @@ Curator is a set of Java libraries that make using [Apache ZooKeeper](http://zoo
 </tr>
 </table>
 
+## Logging and Tracing
+Curator is logging and tracing neutral. The Curator code is instrumented with logging and tracers but uses a driver mechanism that allows easy integration into your preferred logging and tracing frameworks. See details here: [[Logging and Tracing]].
+
 ## Maven
 Curator binaries are published to Maven Central. The dependency specs are:
 
