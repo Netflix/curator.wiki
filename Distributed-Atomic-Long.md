@@ -26,7 +26,9 @@ public DistributedAtomicLong(CuratorFramework client,
                                 String counterPath,
                                 RetryPolicy retryPolicy,
                                 PromotedToLock promotedToLock)
-Creates the counter with in mutex promotion mode. The optimistic lock will be tried first using the given retry policy. If the increment does not succeed, a InterProcessMutex will be tried with its own retry policy
+Creates the counter in mutex promotion mode. The optimistic lock will be tried first using 
+the given retry policy. If the increment does not succeed, a InterProcessMutex will be 
+tried with its own retry policy
 Parameters:
 client - the client
 counterPath - path to hold the counter value
