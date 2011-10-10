@@ -50,3 +50,6 @@ queue.put(aMessage, priority);
 </pre></code>
 
 The consumer (<code>QueueConsumer.consumeMessage()</code>) will get called as messages arrive.
+
+## Lock Safety
+In the general usage case, the message is removed from the queue prior to the consumer being called. A more atomic mode is provided that removes the item from the queue only after the consumer successfully returns. To enable this mode, call the <code>lockPath()</code> method of the Queue Builder. This uses a lock to make the message recoverable. A lock is held while the message is being processed - this prevents other processes from taking the message. The message will not be removed from the queue until the consumer functor returns. Thus, if there is a failure or the process dies, the message will get sent to another process. There is a small performance penalty for this behavior however.
