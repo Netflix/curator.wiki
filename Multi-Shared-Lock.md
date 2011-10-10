@@ -24,4 +24,4 @@ paths - list of paths to manage in the order that they are to be locked
 </pre></code>
 
 ## General Usage
-The usage is the same as for [Shared Lock]. However, When acquire() is called, all the locks are acquired. If that fails, any paths that were acquired are released. Similarly, when release() is called, all locks are released (failures are ignored).
+The usage is the same as for [[Shared Lock]]. However, When acquire() is called, all the locks are acquired. If that fails, any paths that were acquired are released. Similarly, when release() is called, all locks are released (failures are ignored).
