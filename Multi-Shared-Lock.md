@@ -8,7 +8,7 @@ A container that manages multiple locks as a single entity. When acquire() is ca
 ## Usage
 ### Creating a InterProcessMultiLock
 <code><pre>
-public InterProcessMultiLock(List<InterProcessLock> locks)
+public InterProcessMultiLock(List&lt;InterProcessLock> locks)
 Creates a multi lock of any type of inter process lock
 Parameters:
 locks - the locks
@@ -16,7 +16,7 @@ locks - the locks
 
 <code><pre>
 public InterProcessMultiLock(CuratorFramework client,
-                             List<String> paths)
+                             List&lt;String> paths)
 Creates a multi lock of InterProcessMutexes
 Parameters:
 client - client
