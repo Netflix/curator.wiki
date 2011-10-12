@@ -37,7 +37,7 @@ LeaderSelectors must be started:
 leaderSelector.start();
 </pre></code>
 
-Once started, the <code>takeLeadership()</code> of your listener will be called when you have leadership. This method should only return when leadership is being relinquished.
+Once started, the <code>takeLeadership()</code> of your listener will be called when you have leadership. Your <code>takeLeadership()</code> method should only return when leadership is being relinquished.
 
 When you are through with the LeaderSelector instance, you should call close:
 <code><pre>
