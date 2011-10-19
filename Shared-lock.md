@@ -26,7 +26,7 @@ public boolean acquire(long time,
                        TimeUnit unit)
 Acquire the mutex - blocks until it's available or the given time expires. Note: the same thread can 
 call acquire re-entrantly. Each call to acquire that returns true must be balanced by a call to release()
-
+    &nbsp;
 Parameters:
 time - time to wait
 unit - time unit
