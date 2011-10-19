@@ -22,14 +22,14 @@ numberOfLeases - the number of leases allowed by this semaphore
 To acquire one lease/usage, use one of the acquire methods:
 <code><pre>
 public void acquire()
-
+    &nbsp;
 Acquire a lease if one is available. Otherwise block until one is. Each call to acquire must be balanced by a call to release()
 </pre></code>
 
 <code><pre>
 public boolean acquire(long time,
                        TimeUnit unit)
-
+    &nbsp;
 Acquire a lease if one is available - blocks until one is available or the given time expires. Each call to acquire that returns true must be balanced by a call to release()
 Parameters:
 time - time to wait
@@ -41,6 +41,6 @@ true if a lease was acquired, false if not
 To release the acquired lease, call:
 <code><pre>
 public void release()
-
+    &nbsp;
 Release the lease held by this instance
 </pre></code>
