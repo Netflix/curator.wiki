@@ -23,8 +23,9 @@ Acquire 1 lease, reducing the number of available leases by 1. If there are
 no leases currently available, this method blocks until another thread/process 
 calls release().
 
+<code><pre>
 public void acquire(int qty)
-
+    &nbsp;
 Acquire qty leases, reducing the number of available leases by qty. If there 
 are not enough leases currently available, this method blocks until another 
 thread/process releases enough leases.
