@@ -2,29 +2,31 @@
 Curator is a set of Java libraries that make using [Apache ZooKeeper](http://zookeeper.apache.org/) much easier. While ZooKeeper comes bundled with a Java client, using the client is non-trivial and error prone. 
 
 === Why another ZooKeeper client? ===
-The existing Java clients are difficult to use and are limited. 
-zkClient:
+The existing Java clients are difficult to use and are limited. There are good clients for languages other than Java (Scala, etc.)
+
+=== Why not use zkClient? ===
 * Very poor documentation (is there any?)
 * Far too coupled for my taste. zkClient covers far too much scope.
 * Error handling is very weak (everything becomes RuntimeException)
 * Hard coded retry mechanism
 * No recipe implementations out of the box
 
-Built-in client (class ZooKeeper that ships with the distribution):
+=== What about the built-in client? ===
+(class ZooKeeper that ships with the distribution)
 * Very low level
 * Requires a great deal of extra work to use correctly
 * Very difficult to use correctly
 * You must manually manage connection loss, retries, etc.
 
-Built-in lock recipe (WriteLock in the recipes directory):
+=== What about the built-in lock recipe? ===
+(WriteLock in the recipes directory):
 * Not a very good implementation
 * Has many problems:
 ** Uses session id as lock node reference (this should be a UUID)
 ** Retry mechanism is hard coded
 ** No checks for initial connection
 
-=== What is Curator? ===
-asfasfasf
+=== Are the other recipe implementations on the net good? ===
+ZooKeeper clients are very difficult to write correctly. It is distributed as a low level implementation. You must manually manage connections, recoverable exceptions, etc. The recipes are not trivial to write. In fact, the lock recipe as it's currently documented is incorrect!
 
-=== What is Curator? ===
-asfasfas
+You should choose an implementation that is well implemented and well tested. Curator is my third attempt at a ZooKeeper client (third time's the charm!). It is being used heavily inside of Netflix and is being actively developed.
