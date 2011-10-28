@@ -3,6 +3,9 @@ Curator _n ˈkyoor͝ˌātər_: a keeper or custodian of a museum or other collec
 
 Curator is a set of Java libraries that make using [Apache ZooKeeper](http://zookeeper.apache.org/) much easier. While ZooKeeper comes bundled with a Java client, using the client is non-trivial and error prone. 
 
+## FAQ
+Please see the [[FAQ]] page.
+
 ## Components
 <table>
 <tr valign="top">
