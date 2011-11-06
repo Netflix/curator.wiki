@@ -4,6 +4,9 @@ Curator is a set of Java libraries that make using [http://zookeeper.apache.org/
 === Why another ZooKeeper client? ===
 The existing Java clients are difficult to use and are limited. There are good clients for languages other than Java (Scala, etc.)
 
+=== How is Curator different? ===
+Curator is focused on the recipes: locks, leaders, etc. Most people interested in ZooKeeper don't need to be concerned with the details of connection management, etc. What they want is a simple way to use the recipes. Curator is directed at this goal.
+
 === Why not use zkClient? ===
 * Very poor documentation (is there any?)
 * Far too coupled for my taste. zkClient covers far too much scope.
