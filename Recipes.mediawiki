@@ -34,17 +34,6 @@ Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the 
 
 '''IMPORTANT:''' The number of leases in the semaphore is merely a convention maintained by the users of a given path. i.e. no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
 
-== Distributed Counting Semaphore ==<br/>
-
-See: '''[[Distributed Counting Semaphore|Distributed Counting Semaphore Details]]''' <br/>
-
-<blockquote>A traditional-style counting semaphore that is distributed. Essentially, this is a lock on a shared counter. When the counter is greater than 0, calls to acquire() succeed. When the counter is 0, calls to acquire() block until release() is called.</blockquote>
-
-Counting semaphores in the Curator [[Framework]] are provided by the <code>CountingInterProcessSemaphore</code> class. Locks are held on a specified path in ZooKeeper. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases with counting sematics.
-
-''Usage''<br/>
-Allocate an CountingInterProcessSemaphore passing in the CuratorFramework instance and the ZNode path. To acquire a lease, call one of the acquire() methods. Make leases available by calling one of the release() methods.
-
 == Multi-Shared Lock ==<br/>
 
 See: '''[[Multi Shared Lock|Multi-Shared Lock Details]]''' <br/>
