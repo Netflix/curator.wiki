@@ -32,7 +32,7 @@ Shared sempahores in the Curator [[Framework]] are provided by the <code>InterPr
 ''Usage''<br/>
 Allocate an InterProcessSemaphore passing in the CuratorFramework instance and a ZNode path. The maximum number of leases is stored in a common node in ZK. Each unique InterProcessSemaphore path will have a single maximum leases node. Initially, the maximum is 0. Use <code>setMaxLeases</code> to adjust the maximum number of leases as needed.
 
-Use one of the <code>acquire()</code> methods to get a <code>Lease</code> object that represent acquired leases. Close lease when it is no longer needed. If the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
+Use one of the <code>acquire()</code> methods to get a <code>Lease</code> object that represent acquired leases. Close the lease when it is no longer needed. If the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
 
 == Multi-Shared Lock ==<br/>
 
