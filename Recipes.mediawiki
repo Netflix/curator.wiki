@@ -25,14 +25,14 @@ Allocate an InterProcessMutex passing in the CuratorFramework instance and the Z
 
 See: '''[[Shared Semaphore|Shared Semaphore Details]]''' <br/>
 
-<blockquote>A semaphore is a record of how many units of a particular resource are available, coupled with operations to safely (i.e. without race conditions) adjust that record as units are required or become free.</blockquote>
+<blockquote>A counting semaphore that works across JVMs. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases. Further, this semaphore is mostly "fair" - each user will get a lease in the order requested (from ZK's point of view).</blockquote>
 
 Shared sempahores in the Curator [[Framework]] are provided by the <code>InterProcessSemaphore</code> class. Locks are held on a specified path in ZooKeeper. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases.
 
 ''Usage''<br/>
-Allocate an InterProcessSemaphore passing in the CuratorFramework instance, the ZNode path and the number of leases to allow. To acquire a lease, call one of the acquire() methods. Once you have a lease, do your work and finally release it by calling release().
+Allocate an InterProcessSemaphore passing in the CuratorFramework instance and a ZNode path. The maximum number of leases is stored in a common node in ZK. Each unique InterProcessSemaphore path will have a single maximum leases node. Initially, the maximum is 0. Use <code>setMaxLeases</code> to adjust the maximum number of leases as needed.
 
-'''IMPORTANT:''' The number of leases in the semaphore is merely a convention maintained by the users of a given path. i.e. no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
+Use one of the <code>acquire()</code> methods to get a <code>Lease</code> object that represent acquired leases. Close lease when it is no longer needed. If the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
 
 == Multi-Shared Lock ==<br/>
 
