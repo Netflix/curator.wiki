@@ -7,7 +7,7 @@ Manages a shared integer. All clients watching the same path will have the up-to
 * SharedCountListener
 
 ## Usage
-### Creating a LeaderSelector
+### Creating a SharedCounter
 <code><pre>
 public SharedCount(CuratorFramework client,
                    String path,
