@@ -91,8 +91,7 @@ unit - time unit
 </pre></code>
 
 <code>Lease</code> instances can either be closed directly or you can use these convenience methods:
-
 <code><pre>
-public void returnAll(Collection&ltLease> leases)
+public void returnAll(Collection&lt;Lease> leases)
 public void returnLease(Lease lease)
 </pre></code>
