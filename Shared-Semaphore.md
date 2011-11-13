@@ -1,4 +1,3 @@
-
 ## Description
 A counting semaphore that works across JVMs. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases. Further, this semaphore is mostly "fair" - each user will get a lease in the order requested (from ZK's point of view).
 
@@ -6,7 +5,7 @@ There are two modes for determining the max leases for the semaphore. In the fir
 
 If a SharedCountReader is not used, no internal checks are done to prevent Process A acting as if there are 10 leases and Process B acting as if there are 20. Therefore, make sure that all instances in all processes use the same numberOfLeases value.
 
-The various acquire methods return Lease objects that represent acquired leases. Clients must take care to close lease objects (ideally in a finally block) else the lease will be lost. However, if the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
+The various acquire methods return Lease objects that represent acquired leases. Clients must take care to close lease objects (ideally in a <code>finally</code> block) else the lease will be lost. However, if the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
 
 ## Participating Classes
 * InterProcessSemaphore
