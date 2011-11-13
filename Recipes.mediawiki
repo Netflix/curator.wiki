@@ -65,6 +65,14 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 ''Usage''<br/>
 Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a message consumer, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close().
 
+== Shared Counter ==<br/>
+
+See: '''[[Shared Counter|Shared Counter Details]]''' <br/>
+
+<blockquote>Manages a shared integer. All clients watching the same path will have the up-to-date value of the shared integer (considering ZK's normal consistency guarantees).</blockquote>
+
+Allocate a SharedCount passing in the CuratorFramework instance and a path for the counter. You can also set a listener to get notified of changes to the counter.
+
 == Distributed Atomic Long ==<br/>
 
 See: '''[[Distributed Atomic Long|Distributed Atomic Long Details]]''' <br/>
