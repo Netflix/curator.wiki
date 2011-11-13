@@ -36,7 +36,7 @@ count
 </pre></code>
 
 <code><pre>
-oid addListener(SharedCountListener listener)
+void addListener(SharedCountListener listener)
 Add a listener for changes to the count
 Parameters:
 listener - the listener
