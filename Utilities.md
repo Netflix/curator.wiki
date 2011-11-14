@@ -14,6 +14,9 @@ Allocate a PathChildrenCache passing in the CuratorFramework instance and the ZN
 ## Test Server
 In the utils package of the [[Client]] code, the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
 
+## Test Cluster
+In the utils package of the [[Client]] code, the <code>TestingCluster</code> class is provided. This class creates an internally running ensemble of ZooKeeper servers.
+
 ## ZKPaths
 Various static methods to help with using ZooKeeper ZNode paths:
 
