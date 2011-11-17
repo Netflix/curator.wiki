@@ -56,3 +56,8 @@ Returns:
 true if the change attempt was successful, false if not. If the change was not successful, getCount() 
 will return the updated value
 </pre></code>
+
+## Error Handling
+The <code>SharedCountListener</code> class extends <code>ConnectionStateListener</code>. When the SharedCount is started, it adds the listener to the Curator instance. Users of the <code>SharedCount</code> must pay attention to any connection state changes.
+
+If the SUSPENDED state is reported, the instance must assume that, until it receives a RECONNECTED state, the count is no longer accurate and isn't being updated. If the LOST state is reported, the count is permanently down.
