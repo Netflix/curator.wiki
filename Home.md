@@ -17,7 +17,7 @@ Please see the [[FAQ]] page.
 </tr><tr valign="top">
 <td>[[Utilities]]</td><td>Various utilities that are useful when using ZooKeeper.</td>
 </tr><tr valign="top">
-<td>[[Errors]]</td><td>How Curator deals with errors.</td>
+<td>[[Errors]]</td><td>How Curator deals with errors, connection issues, recoverable exceptions, etc.</td>
 </tr>
 </table>
 
