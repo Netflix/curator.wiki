@@ -16,6 +16,8 @@ Please see the [[FAQ]] page.
 <td>[[Recipes]]</td><td>Implementations of some of the common ZooKeeper "recipes". The implementations are built on top of the Curator Framework</td>
 </tr><tr valign="top">
 <td>[[Utilities]]</td><td>Various utilities that are useful when using ZooKeeper.</td>
+</tr><tr valign="top">
+<td>[[Errors]]</td><td>How Curator deals with errors.</td>
 </tr>
 </table>
 
