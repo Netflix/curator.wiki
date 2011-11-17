@@ -44,7 +44,7 @@ When you are through with the LeaderSelector instance, you should call close:
 leaderSelector.close();
 </pre></code>
 
-### Error Handling
+## Error Handling
 The <code>LeaderSelectorListener</code> class extends <code>ConnectionStateListener</code>. When the LeaderSelector is started, it adds the listener to the Curator instance. Users of the <code>LeaderSelector</code> must pay attention to any connection state changes. If an instance becomes the leader, it should respond to notification of being SUSPENDED or LOST. 
 
 If the SUSPENDED state is reported, the instance must assume that it might no longer be the leader until it receives a RECONNECTED state. If the LOST state is reported, the instance is no longer the leader and its <code>takeLeadership</code> method should exit.
