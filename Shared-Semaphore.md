@@ -95,3 +95,6 @@ unit - time unit
 public void returnAll(Collection&lt;Lease> leases)
 public void returnLease(Lease lease)
 </pre></code>
+
+## Error Handling
+It is strongly recommended that you add a <code>ConnectionStateListener</code> and watch for SUSPENDED and LOST state changes. If a SUSPENDED state is reported you cannot be certain that you still hold the lock unless you subsequently receive a RECONNECTED state. If a LOST state is reported it is certain that you no longer hold the lock.
