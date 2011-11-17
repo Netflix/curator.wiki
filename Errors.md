@@ -11,7 +11,7 @@ The Curator [[Framework]] constantly monitors the connection to the ZooKeeper en
 * Every Curator operation properly waits until the ZooKeeper connection is established
 * Every Curator [[Framework]] operation (create, getData, etc.) is guaranteed to manage connection loss and/or session expiration per the currently set retry policy
 * If the connection is temporarily lost, Curator will attempt to retry the operation until it succeeds per the currently set retry policy
-* All Curator recipes attempt to deal with connection issues in an appropriate way. 
+* All Curator recipes attempt to deal with connection issues in an appropriate way
 
 ## Notifications
 Curator exposes several listenable interfaces for clients to monitor the state of the ZooKeeper connection.
