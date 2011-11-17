@@ -53,3 +53,8 @@ The consumer (<code>QueueConsumer.consumeMessage()</code>) will get called as me
 
 ## Lock Safety
 In the general usage case, the message is removed from the queue prior to the consumer being called. A more atomic mode is provided that removes the item from the queue only after the consumer successfully returns. To enable this mode, call the <code>lockPath()</code> method of the Queue Builder. This uses a lock to make the message recoverable. A lock is held while the message is being processed - this prevents other processes from taking the message. The message will not be removed from the queue until the consumer functor returns. Thus, if there is a failure or the process dies, the message will get sent to another process. There is a small performance penalty for this behavior however.
+
+## Error Handling
+The <code>QueueConsumer</code> class extends <code>ConnectionStateListener</code>. When the queue is started, it adds the listener to the Curator instance. Users of the <code>DistributedPriorityQueue</code> must pay attention to any connection state changes.
+
+If the SUSPENDED state is reported, the instance must assume that, until it receives a RECONNECTED state, the queue is no longer being updated. If the LOST state is reported, the queue is permanently down.
