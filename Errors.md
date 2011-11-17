@@ -37,4 +37,5 @@ The connection is confirmed to be lost. Close any locks, leaders, etc. and attem
 
 <code>UnhandledErrorListener</code> is called when a background task, etc. catch an exception. In general, Curator users shouldn't care about these as they are logged. However, you can listen for them if you choose.
 
-## MORE TBD
+## Recipes
+In general, the recipes attempt to deal with errors and connection issues. See the doc for each recipe for details on how it deals with errors.
