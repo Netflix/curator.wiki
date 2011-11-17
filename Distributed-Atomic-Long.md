@@ -46,3 +46,6 @@ promotedToLock - the arguments for the mutex promotion
 2. Examine the result AtomicValue:
     * You **must** first check <code>succeeded()</code> which returns true if the operation succeeded. If false is returned, the operation failed and the atomic was not updated.
     * If the operation succeeded, you can get the value prior to the operation via <code>preValue()</code> and the value after the operation <code>postValue()</code>
+
+## Error Handling
+All the atomic instances access the ZooKeeper server for each method call. Therefore, the standard retry mechanism will be applied and any errors executing the operations will result in an Exception being thrown.
