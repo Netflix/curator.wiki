@@ -42,3 +42,6 @@ thread had made multiple calls to acquire, the mutex will still be held when thi
 </pre></code>
 
 <b>NOTE:</b> A InterProcessMutex instance is reusable. i.e. don't create a new instance every time. Re-use a single instance.
+
+## Error Handling
+It is strongly recommended that you add a <code>ConnectionStateListener</code> and watch for SUSPENDED and LOST state changes. If a SUSPENDED state is reported you cannot be certain that you still hold the lock unless you subsequently receive a RECONNECTED state. If a LOST state is reported it is certain that you no longer hold the lock.
