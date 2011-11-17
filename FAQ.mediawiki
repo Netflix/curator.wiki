@@ -33,3 +33,6 @@ Curator is focused on the recipes: locks, leaders, etc. Most people interested i
 ZooKeeper clients are very difficult to write correctly. It is distributed as a low level implementation. You must manually manage connections, recoverable exceptions, etc. The recipes are not trivial to write. In fact, the lock recipe as it's currently documented is incorrect!
 
 You should choose an implementation that is well implemented and well tested. Curator is my third attempt at a ZooKeeper client (third time's the charm!). It is being used heavily inside of Netflix and is being actively developed.
+
+=== How does Curator deal with errors? ===
+ZooKeeper is notoriously difficult to use correctly. Clients are expected to handle connection problems, network partitions, recoverable exceptions, etc. The [[Errors]] wiki details how Curator deals with these issues.
