@@ -35,3 +35,6 @@ public void addListener(PathChildrenCacheListener listener)
 Parameters:
 listener - the listener
 </pre></code>
+
+## Error Handling
+PathChildrenCache instances internally monitor a <code>ConnectionStateListener</code>. If a SUSPEND or LOST is received, the cache is reset (the <code>PathChildrenCacheListener</code> will receive a RESET). 
