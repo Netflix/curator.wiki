@@ -1,0 +1,15 @@
+## Description
+The <code>curator-recipes</code> package implements the common recipes that are described in the ZooKeeper documentation. To avoid bloating that package, recipes/applications that have a vertical appeal will be put in separate "extension" packages using the naming convention <code>curator-x-<i>name</i></code>.
+
+## Extensions
+The current extensions are:
+<table>
+<tr valign="top">
+<th>Extension</th>
+<th>Description</th>
+</tr>
+<tr valign="top">
+<td>Service Discovery</td>
+<td>A system for using ZooKeeper as a service discovery mechanism. Service discovery is vital in distributed, SOA systems.</td>
+</tr>
+</table>
