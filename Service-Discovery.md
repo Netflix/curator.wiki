@@ -49,6 +49,27 @@ serializer - serializer for instances (e.g. JsonInstanceSerializer)
 thisInstance - instance that represents the service that is running. The instance will get auto-registered
 </pre></code>
 
+You must call <code>start()</code> on the object and, when done with it, call <code>close()</code>.
+
+*Registering/Unregistering Services*
+
+Normally, you pass your application's service descriptor to the ServiceDiscovery constructor and it will get registered/unregistered automatically. If, though, you need to manually do this, use these methods:
+
+<code><pre>
+public void registerService(ServiceInstance<T> service)
+                    throws Exception
+Register/re-register/update a service instance
+Parameters:
+service - service to add
+</pre></code>
+
+<code><pre>
+public void unregisterService(ServiceInstance<T> service)
+                      throws Exception
+Unregister/remove a service instance
+Parameters:
+service - the service
+</pre></code>
 
 
 MORE TBD
