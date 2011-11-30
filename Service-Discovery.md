@@ -9,6 +9,18 @@ In SOA/distributed systems, services need to find each other. i.e. a web service
 * Notify when the instances of a service change
 
 ## Curator Service Discovery
+A service instance is represented by the class: <code>ServiceInstance</code>. ServiceInstances have a name, id, address, port and/or ssl port, and an optional payload (user defined). ServiceInstances are serialized and stored in ZooKeeper in the following way:
 
+<pre>
+base path
+       |_______ service A
+                    |__________ instance 1 id
+                    |__________ instance 2 id
+                    |__________ ...
+       |_______ service B
+                    |__________ instance 1 id
+                    |__________ instance 2 id
+                    |__________ ...
+</pre>
 
 MORE TBD
