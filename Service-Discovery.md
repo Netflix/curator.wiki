@@ -14,14 +14,15 @@ A service instance is represented by the class: <code>ServiceInstance</code>. Se
 
 <pre>
 base path
-       |_______ service A
+       |_______ service A name
                     |__________ instance 1 id --> (serialized ServiceInstance)
                     |__________ instance 2 id --> (serialized ServiceInstance)
                     |__________ ...
-       |_______ service B
+       |_______ service B name
                     |__________ instance 1 id --> (serialized ServiceInstance)
                     |__________ instance 2 id --> (serialized ServiceInstance)
                     |__________ ...
+       |_______ ...
 </pre>
 
 ### ServiceDiscovery
