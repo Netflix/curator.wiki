@@ -18,6 +18,8 @@ Please see the [[FAQ]] page.
 <td>[[Utilities]]</td><td>Various utilities that are useful when using ZooKeeper.</td>
 </tr><tr valign="top">
 <td>[[Errors]]</td><td>How Curator deals with errors, connection issues, recoverable exceptions, etc.</td>
+</tr><tr valign="top">
+<td>[[Extensions]]</td><td>Optional/extension recipes for vertical uses.</td>
 </tr>
 </table>
 
