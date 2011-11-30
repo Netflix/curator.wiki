@@ -9,6 +9,7 @@ In SOA/distributed systems, services need to find each other. i.e. a web service
 * Notify when the instances of a service change
 
 ## Curator Service Discovery
+### ServiceInstance
 A service instance is represented by the class: <code>ServiceInstance</code>. ServiceInstances have a name, id, address, port and/or ssl port, and an optional payload (user defined). ServiceInstances are serialized and stored in ZooKeeper in the following way:
 
 <pre>
@@ -22,5 +23,32 @@ base path
                     |__________ instance 2 id --> (serialized ServiceInstance)
                     |__________ ...
 </pre>
+
+### ServiceDiscovery
+The main class is <code>ServiceDiscovery</code>. Any application that wants to register a service and/or query for services should allocate and manage a single ServiceDiscovery object. There are two constructors:
+
+<code><pre>
+public ServiceDiscovery(CuratorFramework client,
+                        String basePath,
+                        InstanceSerializer<T> serializer)
+Parameters:
+client - the client
+basePath - base path to store data
+serializer - serializer for instances (e.g. JsonInstanceSerializer)
+</pre></code>
+
+<code><pre>
+public ServiceDiscovery(CuratorFramework client,
+                        String basePath,
+                        InstanceSerializer<T> serializer,
+                        ServiceInstance<T> thisInstance)
+Parameters:
+client - the client
+basePath - base path to store data
+serializer - serializer for instances (e.g. JsonInstanceSerializer)
+thisInstance - instance that represents the service that is running. The instance will get auto-registered
+</pre></code>
+
+
 
 MORE TBD
