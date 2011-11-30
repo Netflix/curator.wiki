@@ -71,5 +71,38 @@ Parameters:
 service - the service
 </pre></code>
 
+*Querying for Services*
+
+You can query for all service names, all instances of a particular service, or single service instance.
+
+<code><pre>
+public Collection<String> queryForNames()
+                              throws Exception
+Return the names of all known services
+Returns:
+list of service names
+</pre></code>
+
+<code><pre>
+public Collection<ServiceInstance<T>> queryForInstances(String name)
+                                            throws Exception
+Return all known instances for the given service
+Parameters:
+name - name of the service
+Returns:
+list of instances (or an empty list)
+</pre></code>
+
+<code><pre>
+public ServiceInstance<T> queryForInstance(String name,
+                                         String id)
+                                 throws Exception
+Return a service instance POJO
+Parameters:
+name - name of the service
+id - ID of the instance
+Returns:
+the instance or null if not found
+</pre></code>
 
 MORE TBD
