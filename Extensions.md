@@ -9,7 +9,7 @@ The current extensions are:
 <th>Description</th>
 </tr>
 <tr valign="top">
-<td>Service Discovery</td>
+<td nowrap>[[Service Discovery]]</td>
 <td>A system for using ZooKeeper as a service discovery mechanism. Service discovery is vital in distributed, SOA systems.</td>
 </tr>
 </table>
