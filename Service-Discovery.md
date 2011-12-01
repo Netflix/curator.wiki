@@ -28,6 +28,10 @@ base path
 ### ServiceProvider
 The main abstraction class is <code>ServiceProvider</code>. It encapsulates the discovery service for a particular named service along with a provider strategy. A provider strategy is a scheme for selecting one instance from a set of instances for a given service. There are three bundled strategies: Round Robin, Random and Sticky (always selects the same one).
 
+ServiceProviders are allocated by using a <code>ServiceProviderBuilder</code>. You obtain a ServiceProviderBuilder from the ServiceDiscovery (see below). The ServiceProviderBuilder allows you to set the service name and several other optional values. 
+
+The ServiceProvider must be started by calling <code>start()</code>. When finished you should call <code>close()</code>.
+
 **MORE TBD - THIS SERVICE IS IN FLUX**
 
 ### ServiceDiscovery
