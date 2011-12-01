@@ -42,29 +42,7 @@ the instance to use
 </pre></code>
 
 ### ServiceDiscovery
-In order to allocate a ServiceProvider, you must have a ServiceDiscovery. There are two constructors:
-
-<code><pre>
-public ServiceDiscovery(CuratorFramework client,
-                        String basePath,
-                        InstanceSerializer&lt;T> serializer)
-Parameters:
-client - the client
-basePath - base path to store data
-serializer - serializer for instances (e.g. JsonInstanceSerializer)
-</pre></code>
-
-<code><pre>
-public ServiceDiscovery(CuratorFramework client,
-                        String basePath,
-                        InstanceSerializer&lt;T> serializer,
-                        ServiceInstance&lt;T> thisInstance)
-Parameters:
-client - the client
-basePath - base path to store data
-serializer - serializer for instances (e.g. JsonInstanceSerializer)
-thisInstance - instance that represents the service that is running. The instance will get auto-registered
-</pre></code>
+In order to allocate a ServiceProvider, you must have a ServiceDiscovery. It is created by a <code>ServiceDiscoveryBuilder</code>. 
 
 You must call <code>start()</code> on the object and, when done with it, call <code>close()</code>.
 
