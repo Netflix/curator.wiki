@@ -33,7 +33,7 @@ ServiceProviders are allocated by using a <code>ServiceProviderBuilder</code>. Y
 The ServiceProvider must be started by calling <code>start()</code>. When finished you should call <code>close()</code>. The only method in ServiceProvider is:
 
 <code><pre>
-public ServiceInstance<T> getInstance()
+public ServiceInstance&lt;T> getInstance()
                             throws Exception
 Return an instance for a single use. IMPORTANT: users should not hold on to the instance 
 returned. A fresh instance should always be retrieved.
