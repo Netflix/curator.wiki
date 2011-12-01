@@ -25,6 +25,11 @@ base path
        |_______ ...
 </pre>
 
+### ServiceProvider
+The main abstraction class is <code>ServiceProvider</code>. It encapsulates the discovery service for a particular named service along with a provider strategy. A provider strategy is a scheme for selecting one instance from a set of instances for a given service. There are three bundled strategies: Round Robin, Random and Sticky (always selects the same one).
+
+**MORE TBD - THIS SERVICE IS IN FLUX**
+
 ### ServiceDiscovery
 The main class is <code>ServiceDiscovery</code>. Any application that wants to register a service and/or query for services should allocate and manage a single ServiceDiscovery object. There are two constructors:
 
