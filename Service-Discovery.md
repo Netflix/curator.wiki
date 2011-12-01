@@ -30,12 +30,19 @@ The main abstraction class is <code>ServiceProvider</code>. It encapsulates the 
 
 ServiceProviders are allocated by using a <code>ServiceProviderBuilder</code>. You obtain a ServiceProviderBuilder from the ServiceDiscovery (see below). The ServiceProviderBuilder allows you to set the service name and several other optional values. 
 
-The ServiceProvider must be started by calling <code>start()</code>. When finished you should call <code>close()</code>.
+The ServiceProvider must be started by calling <code>start()</code>. When finished you should call <code>close()</code>. The only method in ServiceProvider is:
 
-**MORE TBD - THIS SERVICE IS IN FLUX**
+<code><pre>
+public ServiceInstance<T> getInstance()
+                            throws Exception
+Return an instance for a single use. IMPORTANT: users should not hold on to the instance 
+returned. A fresh instance should always be retrieved.
+Returns:
+the instance to use
+</pre></code>
 
 ### ServiceDiscovery
-The main class is <code>ServiceDiscovery</code>. Any application that wants to register a service and/or query for services should allocate and manage a single ServiceDiscovery object. There are two constructors:
+In order to allocate a ServiceProvider, you must have a ServiceDiscovery. There are two constructors:
 
 <code><pre>
 public ServiceDiscovery(CuratorFramework client,
@@ -60,6 +67,10 @@ thisInstance - instance that represents the service that is running. The instanc
 </pre></code>
 
 You must call <code>start()</code> on the object and, when done with it, call <code>close()</code>.
+
+### Low Level APIs
+
+The ServiceProvider API is all you should need for most purposes. However, for finer grained control, you can use these methods:
 
 *Registering/Unregistering Services*
 
@@ -115,7 +126,8 @@ Returns:
 the instance or null if not found
 </pre></code>
 
-### Service Cache
+*Service Cache*
+
 Each of the above query methods calls ZooKeeper directly. If you need more than occasional querying of services you can use the <code>ServiceCache</code>. It caches in memory the list of instances for a particular service. It uses a Watcher to keep the list up to date.
 
 You allocate a ServiceCache via the builder returned by <code>ServiceDiscovery.serviceCacheBuilder()</code>. The ServiceCache object must be started by calling <code>start()</code> and, when done, you should call <code>close()</code>. You can get the currently known list of instances for the service by calling:
