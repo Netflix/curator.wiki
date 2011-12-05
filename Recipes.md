@@ -65,6 +65,22 @@ Distributed Queues in the Curator [[Framework]] are provided by the <code>Distri
 ''Usage''<br/>
 Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a message consumer, a serializer (converts data to/from bytes) and the ZNode path to use for the queue and then call start(). When done, call close().
 
+== Barrier ==<br/>
+
+See: '''[[Barrier|Barrier Details]]''' <br/>
+
+<blockquote>Distributed systems use barriers to block processing of a set of nodes until a condition is met at which time all the nodes are allowed to proceed.</blockquote>
+
+Allocate a DistributedBarrier passing in the CuratorFramework instance and a path for the barrier. Then, call <code>waitOnBarrier()</code>.
+
+== Double Barrier ==<br/>
+
+See: '''[[Double Barrier|Double Barrier Details]]''' <br/>
+
+<blockquote>Double barriers enable clients to synchronize the beginning and the end of a computation. When enough processes have joined the barrier, processes start their computation and leave the barrier once they have finished.</blockquote>
+
+Allocate a DistributedDoubleBarrier passing in the CuratorFramework instance, a path for the barrier and the number of members participating. Call <code>enter()</code> to enter the barrier and <code>leave()</code> to leave the barrier.
+
 == Shared Counter ==<br/>
 
 See: '''[[Shared Counter|Shared Counter Details]]''' <br/>
