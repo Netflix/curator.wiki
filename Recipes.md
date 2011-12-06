@@ -1,6 +1,6 @@
 == Leader Election  == <br/>
 
-See: '''[[Leader Election|Leader Election Details]]''' <br/>
+See: [[Leader Election|Leader Election Details]] <br/>
 
 Per Wikipedia: 
 <blockquote>In distributed computing, leader election is the process of designating a single process as the organizer of some task distributed among several computers (nodes). Before the task is begun, all network nodes are unaware which node will serve as the "leader," or coordinator, of the task. After a leader election algorithm has been run, however, each node throughout the network recognizes a particular, unique node as the task leader.</blockquote>
@@ -12,7 +12,7 @@ Allocate a LeaderSelector passing in the CuratorFramework instance, the ZNode pa
 
 == Shared Lock ==<br/>
 
-See: '''[[Shared Lock|Shared Lock Details]]''' <br/>
+See: [[Shared Lock|Shared Lock Details]] <br/>
 
 <blockquote>Fully distributed locks that are globally synchronous, meaning at any snapshot in time no two clients think they hold the same lock.</blockquote>
 
@@ -23,7 +23,7 @@ Allocate an InterProcessMutex passing in the CuratorFramework instance and the Z
 
 == Shared Semaphore ==<br/>
 
-See: '''[[Shared Semaphore|Shared Semaphore Details]]''' <br/>
+See: [[Shared Semaphore|Shared Semaphore Details]] <br/>
 
 <blockquote>A counting semaphore that works across JVMs. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases. Further, this semaphore is mostly "fair" - each user will get a lease in the order requested (from ZK's point of view).</blockquote>
 
@@ -36,7 +36,7 @@ Use one of the <code>acquire()</code> methods to get a <code>Lease</code> object
 
 == Multi-Shared Lock ==<br/>
 
-See: '''[[Multi Shared Lock|Multi-Shared Lock Details]]''' <br/>
+See: [[Multi Shared Lock|Multi-Shared Lock Details]] <br/>
 
 <blockquote>A container that manages multiple locks as a single entity. When acquire() is called, all the locks are acquired. If that fails, any paths that were acquired are released. Similarly, when release() is called, all locks are released (failures are ignored).</blockquote>
 
@@ -45,7 +45,7 @@ Allocate an InterProcessMultiLock passing in the CuratorFramework instance and e
 
 == Distributed Queue ==<br/>
 
-See: '''[[Distributed Queue|Distributed Queue Details]]''' <br/>
+See: [[Distributed Queue|Distributed Queue Details]] <br/>
 
 <blockquote>An implementation of the Distributed Queue ZK recipe. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.</blockquote>
 
@@ -56,7 +56,7 @@ Allocate a DistributedQueue passing in the CuratorFramework instance, a message 
 
 == Distributed Priority Queue ==<br/>
 
-See: '''[[Distributed Priority Queue|Distributed Priority Queue Details]]''' <br/>
+See: [[Distributed Priority Queue|Distributed Priority Queue Details]] <br/>
 
 <blockquote>An implementation of the Distributed Priority Queue ZK recipe.</blockquote>
 
@@ -67,7 +67,7 @@ Allocate a DistributedPriorityQueue passing in the CuratorFramework instance, a 
 
 == Barrier ==<br/>
 
-See: '''[[Barrier|Barrier Details]]''' <br/>
+See: [[Barrier|Barrier Details]] <br/>
 
 <blockquote>Distributed systems use barriers to block processing of a set of nodes until a condition is met at which time all the nodes are allowed to proceed.</blockquote>
 
@@ -75,7 +75,7 @@ Allocate a DistributedBarrier passing in the CuratorFramework instance and a pat
 
 == Double Barrier ==<br/>
 
-See: '''[[Double Barrier|Double Barrier Details]]''' <br/>
+See: [[Double Barrier|Double Barrier Details]] <br/>
 
 <blockquote>Double barriers enable clients to synchronize the beginning and the end of a computation. When enough processes have joined the barrier, processes start their computation and leave the barrier once they have finished.</blockquote>
 
@@ -83,7 +83,7 @@ Allocate a DistributedDoubleBarrier passing in the CuratorFramework instance, a 
 
 == Shared Counter ==<br/>
 
-See: '''[[Shared Counter|Shared Counter Details]]''' <br/>
+See: [[Shared Counter|Shared Counter Details]] <br/>
 
 <blockquote>Manages a shared integer. All clients watching the same path will have the up-to-date value of the shared integer (considering ZK's normal consistency guarantees).</blockquote>
 
@@ -91,7 +91,7 @@ Allocate a SharedCount passing in the CuratorFramework instance and a path for t
 
 == Distributed Atomic Long ==<br/>
 
-See: '''[[Distributed Atomic Long|Distributed Atomic Long Details]]''' <br/>
+See: [[Distributed Atomic Long|Distributed Atomic Long Details]] <br/>
 
 <blockquote>A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
 
