@@ -71,6 +71,7 @@ See: '''[[Barrier|Barrier Details]]''' <br/>
 
 <blockquote>Distributed systems use barriers to block processing of a set of nodes until a condition is met at which time all the nodes are allowed to proceed.</blockquote>
 
+''Usage'' <br/>
 Allocate a DistributedBarrier passing in the CuratorFramework instance and a path for the barrier. Then, call <code>waitOnBarrier()</code>.
 
 == Double Barrier ==<br/>
@@ -79,6 +80,7 @@ See: '''[[Double Barrier|Double Barrier Details]]''' <br/>
 
 <blockquote>Double barriers enable clients to synchronize the beginning and the end of a computation. When enough processes have joined the barrier, processes start their computation and leave the barrier once they have finished.</blockquote>
 
+''Usage'' <br/>
 Allocate a DistributedDoubleBarrier passing in the CuratorFramework instance, a path for the barrier and the number of members participating. Call <code>enter()</code> to enter the barrier and <code>leave()</code> to leave the barrier.
 
 == Shared Counter ==<br/>
@@ -87,6 +89,7 @@ See: '''[[Shared Counter|Shared Counter Details]]''' <br/>
 
 <blockquote>Manages a shared integer. All clients watching the same path will have the up-to-date value of the shared integer (considering ZK's normal consistency guarantees).</blockquote>
 
+''Usage'' <br/>
 Allocate a SharedCount passing in the CuratorFramework instance and a path for the counter. You can also set a listener to get notified of changes to the counter.
 
 == Distributed Atomic Long ==<br/>
@@ -95,4 +98,5 @@ See: '''[[Distributed Atomic Long|Distributed Atomic Long Details]]''' <br/>
 
 <blockquote>A counter that attempts atomic increments. It first tries using optimistic locking. If that fails, an optional InterProcessMutex is taken. For both optimistic and mutex, a retry policy is used to retry the increment</blockquote>
 
+''Usage'' <br/>
 Allocate a DistributedAtomicLong passing in the CuratorFramework instance, a path for the counter a retry policy and optional mutex promotion arguments. Then call the various increment methods as needed.
