@@ -2,7 +2,7 @@ Curator implements all (soon) of the recipes listed on the ZooKeeper recipes doc
 
 <table>
 
-<tr><td colspan="2"><b>Election</b></td></tr>
+<tr><td colspan="2"><b>Elections</b></td></tr>
 
 <tr>
 <td nowrap>[[Leader Election]]</td>
