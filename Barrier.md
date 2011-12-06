@@ -1,6 +1,8 @@
 ## Description
 An implementation of the Distributed Barrier ZK recipe.
 
+Distributed systems use barriers to block processing of a set of nodes until a condition is met at which time all the nodes are allowed to proceed.
+
 ## Participating Classes
 * DistributedBarrier
 
