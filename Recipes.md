@@ -11,7 +11,7 @@ In distributed computing, leader election is the process of designating a single
 </td>
 </tr>
 
-<tr><td colspan="2"></td></tr>
+<tr><td></td><td></td></tr>
 <tr><td colspan="2"></td></tr>
 
 <tr><td colspan="2"><b>Locks</b></td></tr>
