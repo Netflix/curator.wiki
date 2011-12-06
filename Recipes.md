@@ -83,4 +83,6 @@ A counter that attempts atomic increments. It first tries using optimistic locki
 </td>
 </tr>
 
+<tr><td colspan="2"></td></tr>
+
 </table>
