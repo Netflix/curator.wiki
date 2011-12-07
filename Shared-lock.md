@@ -59,7 +59,9 @@ To ask for a lock to revoke/release, use the static method in the <code>Revoker<
 public static void attemptRevoke(CuratorFramework client,
                                  String path)
                          throws Exception
-Utility to mark a lock for revocation. Assuming that the lock has been registered with a RevocationListener, it will get called and the lock should be released. Note, however, that revocation is cooperative.
+Utility to mark a lock for revocation. Assuming that the lock has been registered 
+with a RevocationListener, it will get called and the lock should be released. Note, 
+however, that revocation is cooperative.
 Parameters:
 client - the client
 path - the path of the lock - usually from something like InterProcessMutex.getParticipantNodes()
