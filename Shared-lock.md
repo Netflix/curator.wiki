@@ -43,5 +43,26 @@ thread had made multiple calls to acquire, the mutex will still be held when thi
 
 <b>NOTE:</b> A InterProcessMutex instance is reusable. i.e. don't create a new instance every time. Re-use a single instance.
 
+### Revoking
+InterProcessMutex supports a cooperative revocation mechanism as described on the ZooKeeper recipes wiki. 
+
+To make a mutex revocable, call:
+<code><pre>
+public void makeRevocable(RevocationListener<T> listener)
+Make the lock revocable. Your listener will get called when another process/thread wants you to release the lock. Revocation is cooperative.
+Parameters:
+listener - the listener
+</pre></code>
+
+To ask for a lock to revoke/release, use the static method in the <code>Revoker</code> class:
+<code><pre>
+public static void attemptRevoke(CuratorFramework client,
+                                 String path)
+                         throws Exception
+Utility to mark a lock for revocation. Assuming that the lock has been registered with a RevocationListener, it will get called and the lock should be released. Note, however, that revocation is cooperative.
+Parameters:
+client - the client
+path - the path of the lock - usually from something like InterProcessMutex.getParticipantNodes()
+</pre></code>
 ## Error Handling
 It is strongly recommended that you add a <code>ConnectionStateListener</code> and watch for SUSPENDED and LOST state changes. If a SUSPENDED state is reported you cannot be certain that you still hold the lock unless you subsequently receive a RECONNECTED state. If a LOST state is reported it is certain that you no longer hold the lock.
