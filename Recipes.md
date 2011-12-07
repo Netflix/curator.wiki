@@ -24,6 +24,13 @@ Fully distributed locks that are globally synchronous, meaning at any snapshot i
 </tr>
 
 <tr>
+<td nowrap>[[Shared Read Write Lock]]</td>
+<td>
+A re-entrant read/write mutex that works across JVMs. A read write lock maintains a pair of associated locks, one for read-only operations and one for writing. The read lock may be held simultaneously by multiple reader processes, so long as there are no writers. The write lock is exclusive.
+</td>
+</tr>
+
+<tr>
 <td nowrap>[[Shared Semaphore]]</td>
 <td>
 A counting semaphore that works across JVMs. All processes in all JVMs that use the same lock path will achieve an inter-process limited set of leases. Further, this semaphore is mostly "fair" - each user will get a lease in the order requested (from ZK's point of view).
