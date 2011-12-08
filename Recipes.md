@@ -1,4 +1,4 @@
-Curator implements all (soon) of the recipes listed on the ZooKeeper recipes doc. Click on the recipe name below for detailed documentation.
+Curator implements all of the recipes listed on the ZooKeeper recipes doc (except two phase commit). Click on the recipe name below for detailed documentation.
 
 <table>
 
