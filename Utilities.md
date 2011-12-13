@@ -12,10 +12,10 @@ Allocate a PathChildrenCache passing in the CuratorFramework instance and the ZN
 <b>IMPORTANT:</b> it's not possible for the cache to be absolutely consistent/coherent with the ZooKeeper cluster. Always use version numbers when mutating state.
 
 ## Test Server
-In the utils package of the [[Client]] code, the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
+In the curator-test sub-model the <code>TestingServer</code> class is provided. This class creates a local, in-process ZooKeeper server that can be used for testing.
 
 ## Test Cluster
-In the utils package of the [[Client]] code, the <code>TestingCluster</code> class is provided. This class creates an internally running ensemble of ZooKeeper servers.
+In the curator-test sub-model the <code>TestingCluster</code> class is provided. This class creates an internally running ensemble of ZooKeeper servers.
 
 ## ZKPaths
 Various static methods to help with using ZooKeeper ZNode paths:
