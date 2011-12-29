@@ -75,3 +75,6 @@ Clients must make appropriate REST calls to register themselves and send periodi
 <b>Request Entity:</b> n/a<br/>
 <b>Response Entity:</b> ServiceInstance<br/>
 <b>Description:</b> {name} is the service name. Return a random instance from the given service or 404.
+
+## JSON specs
+The JSON specifications for the REST entities are documented here: https://github.com/Netflix/curator/tree/master/curator-x-discovery-server
