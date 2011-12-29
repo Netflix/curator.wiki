@@ -12,4 +12,9 @@ The current extensions are:
 <td nowrap>[[Service Discovery]]</td>
 <td>A system for using ZooKeeper as a service discovery mechanism. Service discovery is vital in distributed, SOA systems.</td>
 </tr>
+<tr valign="top">
+<td nowrap>[[Service Discovery Server]]</td>
+<td>A REST server for use with Curator Service Discovery. This server can be used for non-Java applications
+that need to participate in the Curator Service Discovery.</td>
+</tr>
 </table>
