@@ -1,4 +1,3 @@
-
 ## Introducing Curator Framework
 The Curator Framework is a high-level API that greatly simplifies using ZooKeeper. It adds many features that build on ZooKeeper and handles the complexity of managing connections to the ZooKeeper cluster and retrying operations. Some of the features are:
 
@@ -13,6 +12,7 @@ The Curator Framework is a high-level API that greatly simplifies using ZooKeepe
  * Path cache and watcher
  * Distributed Queue
  * Distributed Priority Queue
+ * ...
 
 ## Allocating a Curator Framework Instance
 CuratorFrameworks are allocated using the CuratorFrameworkFactory which provides both factory methods and a builder for creating instances. IMPORTANT: CuratorFramework instances are fully thread-safe. You should share one CuratorFramework per ZooKeeper cluster in your application.
@@ -47,6 +47,9 @@ client.getData().watched().inBackground().forPath("/test");
 </tr><tr valign="top">
 <td>getChildren()</td>
 <td>Begins an operation to get a ZNode's list of children ZNodes. Call additional methods (watch, background or get stat) and finalize the operation by calling forPath()</td>
+</tr><tr valign="top">
+<td>inTransaction()</td>
+<td>Begins an atomic ZooKeeper transaction. Combine create, setData, check, and/or delete operations and then commit() as a unit.</td>
 </tr>
 </table>
 
