@@ -1,5 +1,5 @@
 h3. Table of Contents
-* "What is Curator?":Home
-* "FAQ":FAQ
-* "Curator Client":Client
-* "Curator Framework":Framework
+* "What is Curator?":wiki/Home
+* "FAQ":wiki/FAQ
+* "Curator Client":wiki/Client
+* "Curator Framework":wiki/Framework
