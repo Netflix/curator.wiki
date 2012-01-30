@@ -1,5 +1,5 @@
 h3. Table of Contents
-* "What is Curator?":wiki/Home
-* "FAQ":wiki/FAQ
-* "Curator Client":wiki/Client
-* "Curator Framework":wiki/Framework
+* "Curator":https://github.com/Netflix/curator/wiki
+* [[FAQ]]
+* [[Client]]
+* [[Framework]]
