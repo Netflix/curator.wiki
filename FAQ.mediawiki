@@ -9,10 +9,11 @@ Curator is focused on the recipes: locks, leaders, etc. Most people interested i
 
 === Why not use zkClient? ===
 * Very poor documentation (is there any?)
-* Far too coupled for my taste. zkClient covers far too much scope.
+* Recipes/management code highly coupled
 * Error handling is very weak (everything becomes RuntimeException)
-* Hard coded retry mechanism
-* No recipe implementations out of the box
+* Hard-coded/minimal retry mechanism
+* Only a few recipe implementations out of the box
+* Unclear if it's still being supported
 
 === What about the built-in client? ===
 (class ZooKeeper that ships with the distribution)
