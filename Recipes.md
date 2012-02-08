@@ -97,4 +97,16 @@ A counter that attempts atomic increments. It first tries using optimistic locki
 
 <tr><td colspan="2"></td></tr>
 
+<tr><td colspan="2"><b>Caches</b></td></tr>
+
+<tr>
+<td nowrap>[[Path Cache]]</td>
+<td>
+A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.
+Path caches in the Curator Framework are provided by the PathChildrenCache class. Changes to the path are passed to registered PathChildrenCacheListener instances.
+</td>
+</tr>
+
+<tr><td colspan="2"></td></tr>
+
 </table>

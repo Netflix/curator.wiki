@@ -15,6 +15,7 @@ h3. Table of Contents
 ** [[Double-Barrier]]
 ** [[Shared-counter]]
 ** [[Distributed-Atomic-Long]]
+** [[Path Cache]]
 * [[Utilities]]
 * [[Errors]]
 * [[Extensions]]
