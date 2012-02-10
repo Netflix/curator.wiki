@@ -1,5 +1,6 @@
 h3. Table of Contents
 * "Curator":https://github.com/Netflix/curator/wiki
+* "Javadoc":http://netflix.github.com/curator/doc/
 * [[FAQ]]
 * [[Client]]
 * [[Framework]]
