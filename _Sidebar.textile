@@ -18,7 +18,7 @@ h3. Table of Contents
 ** [[Distributed-Atomic-Long]]
 ** [[Path Cache]]
 * [[Utilities]]
-* [[Tech Notes]
+* [[Tech Notes]]
 * [[Errors]]
 * [[Extensions]]
 ** [[Service-Discovery]]
