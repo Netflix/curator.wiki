@@ -11,6 +11,7 @@ h3. Table of Contents
 ** [[Shared-Semaphore]]
 ** [[Multi-Shared-Lock]]
 ** [[Distributed-Queue]]
+** [[Distributed-Id-Queue]]
 ** [[Distributed-Priority-Queue]]
 ** [[Barrier]]
 ** [[Double-Barrier]]
