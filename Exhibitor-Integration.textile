@@ -1,1 +1,3 @@
-TBD
+Curator can be integrated with Netflix "Exhibitior":https://github.com/Netflix/exhibitor to achieve a live/updating list of the ZooKeeper ensemble. This means that your ZooKeeper client (i.e. Curator) will automatically/dynamically adjust to changes in the makeup of a ZooKeeper ensemble.
+
+MORE TBD
