@@ -21,6 +21,7 @@ h3. Table of Contents
 * [[Utilities]]
 * [[Tech Notes]]
 * [[Errors]]
+* [[Exhibitor Integration]]
 * [[Extensions]]
 ** [[Service-Discovery]]
 ** [[Service-Discovery-Server]]
