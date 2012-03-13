@@ -13,4 +13,8 @@ For Exhibitor, construct an instance of <code>ExhibitorEnsembleProvider</code> t
 * pollingMs - how often to poll the Exhibitor instances
 * retryPolicy - the retry policy to use when polling the Exhibitor instances.
 
+h3. Details
+
+Once configured, Curator will poll the Exhibitors for changes in the ensemble. If Curator should need to re-create the ZooKeeper instance (due to a SysDisconnected event, etc.) it will use the updated ensemble list to do so. There's an important implication here, if you are removing a instance from the ensemble, it must eventually get shutdown so that any connected clients reconnect to the new ensemble list.
+
 
