@@ -1,3 +1,16 @@
-Curator can be integrated with Netflix "Exhibitior":https://github.com/Netflix/exhibitor to achieve a live/updating list of the ZooKeeper ensemble. This means that your ZooKeeper client (i.e. Curator) will automatically/dynamically adjust to changes in the makeup of a ZooKeeper ensemble.
+Curator can be integrated with Netflix "Exhibitior":https://github.com/Netflix/exhibitor to achieve a live/updating list of the ZooKeeper ensemble. This means that your ZooKeeper client (i.e. Curator) will automatically/dynamically adjust to changes in the makeup of a ZooKeeper ensemble. Further, this support is generalized so that a service other than Exhibitor could be used if available.
 
-MORE TBD
+h3. Enabling
+
+The integration is enabled via the <code>CuratorFrameworkFactory</code> (or when constructing the <code>CuratorZookeeperClient</code> if not using the framework). Pass an <code>EnsembleProvider</code> to the <code>ensembleProvider()</code> method of the <code>CuratorFrameworkFactory</code> builder.
+
+h3. EnsembleProvider
+
+For Exhibitor, construct an instance of <code>ExhibitorEnsembleProvider</code> to pass to the builder. It takes a number of arguments:
+* exhibitors - a list of the exhibitor instances. This is the initial set of Exhibitor instances. This set will get automatically updated if it changes.
+* restClient - a simple facade to access the Exhibitor instances via REST. Use the provided <code>DefaultExhibitorRestClient</code> or something else of your choosing.
+* restUriPath - the REST path to use. In most cases this should be: <code>/exhibitor/v1/cluster/list</code>
+* pollingMs - how often to poll the Exhibitor instances
+* retryPolicy - the retry policy to use when polling the Exhibitor instances.
+
+
