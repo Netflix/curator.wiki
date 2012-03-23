@@ -71,7 +71,7 @@ An implementation of the Distributed Priority Queue ZK recipe.
 <tr>
 <td nowrap>[[Simple Distributed Queue]]</td>
 <td>
-a drop-in replacement for the DistributedQueue that comes with the ZK distribution.
+A drop-in replacement for the DistributedQueue that comes with the ZK distribution.
 </td>
 </tr>
 
