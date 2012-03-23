@@ -13,6 +13,7 @@ h3. Table of Contents
 ** [[Distributed-Queue]]
 ** [[Distributed-Id-Queue]]
 ** [[Distributed-Priority-Queue]]
+** [[Simple-Distributed-Queue]]
 ** [[Barrier]]
 ** [[Double-Barrier]]
 ** [[Shared-counter]]

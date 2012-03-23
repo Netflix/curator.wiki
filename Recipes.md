@@ -55,9 +55,23 @@ An implementation of the Distributed Queue ZK recipe. Items put into the queue a
 </tr>
 
 <tr>
+<td nowrap>[[Distributed Id Queue]]</td>
+<td>
+A version of DistributedQueue that allows IDs to be associated with queue items. Items can then be removed from the queue if needed.
+</td>
+</tr>
+
+<tr>
 <td nowrap>[[Distributed Priority Queue]]</td>
 <td>
 An implementation of the Distributed Priority Queue ZK recipe.
+</td>
+</tr>
+
+<tr>
+<td nowrap>[[Simple Distributed Queue]]</td>
+<td>
+a drop-in replacement for the DistributedQueue that comes with the ZK distribution.
 </td>
 </tr>
 
