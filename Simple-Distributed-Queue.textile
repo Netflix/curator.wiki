@@ -10,7 +10,7 @@ h2. Usage
 
 *Creating a SimpleDistributedQueue*
 
-```java
+```
 public SimpleDistributedQueue(CuratorFramework client,
                               String path)
 Parameters:
@@ -20,7 +20,7 @@ path - path to store queue nodes
 
 *Add to the queue*
 
-```java
+```
 public boolean offer(byte[] data)
              throws Exception
 Inserts data into queue.
@@ -32,7 +32,7 @@ true if data was successfully added
 
 *Take from the queue*
 
-```java
+```
 public byte[] take()
            throws Exception
 Removes the head of the queue and returns it, blocks until it succeeds.
