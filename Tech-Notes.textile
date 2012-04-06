@@ -1,4 +1,4 @@
 Various questions, issues, etc. come up from time to time. Answers and workarounds will be collected here as Tech Notes.
 
-| [[Tech-Note-1]] | ZooKeeper watches are single threaded |
-| [[Tech-Note-2]] | How do I try to lock with InterProcessMutex but return immediately if lock can't be acquired? |
+* [[ZooKeeper watches are single threaded|Tech Note 1]]
+* [[How do I try to lock with InterProcessMutex but return immediately if lock can't be acquired?|Tech Note 2]]
