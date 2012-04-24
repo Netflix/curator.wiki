@@ -9,7 +9,7 @@ For the most part, Curator shields you from the details of session management. H
 There are use-cases, though, where a series of operations must be tied to the ZooKeeper session. For example, an ephemeral node is created as a kind of marker then several other ZooKeeper operations are performed. If the session were to fail at any point, the entire operation should fail. Curator's default behavior doesn't do this. When you need this behavior, use:
 
 ```java
-RetryLoop.sessionSafeRetry()
+SessionFailRetryLoop
 ```
 
 This is similar to the standard retry loop but if a session fails, any future Curator methods (in the same thread) will also fail.
