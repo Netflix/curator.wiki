@@ -40,6 +40,22 @@ Your consumer (<code>QueueConsumer.consumeMessage()</code>) will get called as m
 ## Lock Safety
 In the general usage case, the message is removed from the queue prior to the consumer being called. A more atomic mode is provided that removes the item from the queue only after the consumer successfully returns. To enable this mode, call the <code>lockPath()</code> method of the Queue Builder. This uses a lock to make the message recoverable. A lock is held while the message is being processed - this prevents other processes from taking the message. The message will not be removed from the queue until the consumer functor returns. Thus, if there is a failure or the process dies, the message will get sent to another process. There is a small performance penalty for this behavior however.
 
+## Data Format
+The Distributed queue writes messages using this format:
+
+<table>
+<tr>
+<td>OFFSET</td><td>SIZE</td><td>DESCRIPTION</td>
+</tr>
+<tr>
+<td>0</td><td>4</td><td>Format version. Currently 0x00010001</td>
+<td>4</td><td>1</td><td>Opcode: 0x01 = message, 0x02 = End of data</td>
+<td>5</td><td>4</td><td>Message byte length</td>
+<td>9</td><td>n</td><td>Message: serialized message bytes</td>
+<td>9 + n</td><td>...</td><td>Next set of opcode-size-bytes until end of data</td>
+</tr>
+</table>
+
 ## Error Handling
 The <code>QueueConsumer</code> class extends <code>ConnectionStateListener</code>. When the queue is started, it adds the listener to the Curator instance. Users of the <code>DistributedQueue</code> must pay attention to any connection state changes.
 
