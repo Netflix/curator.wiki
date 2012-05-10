@@ -64,7 +64,7 @@ true if the count reached zero and false if the waiting time elapsed before the 
 reached zero or the instances was closed
 </pre></code>
 
-When you are through with the LeaderLatch instance, you must call close. This removes the instance from the leader election and releases leadership if the instance has it.
+When you are through with the LeaderLatch instance, you must call close. This removes the instance from the leader election and releases leadership if the instance has it. Once leadership is released, another participating instance (if any) will be chosen as leader.
 <code><pre>
 leaderLatch.close();
 </pre></code>
