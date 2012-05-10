@@ -5,6 +5,7 @@ h3. Table of Contents
 * [[Client]]
 * [[Framework]]
 * [[Recipes]]
+** [[Leader Latch]]
 ** [[Leader-Election]]
 ** [[Shared-lock]]
 ** [[Shared-Read-Write-Lock]]
