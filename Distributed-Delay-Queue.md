@@ -22,9 +22,9 @@ queuePath - path to store queue
 </pre></code>
 
 <code><pre>
-QueueBuilder<MessageType>    builder = QueueBuilder.builder(client, consumer, serializer, path);
+QueueBuilder&lt;MessageType>    builder = QueueBuilder.builder(client, consumer, serializer, path);
 ... more builder method calls as needed ...
-DistributedDelayQueue<MessageType queue = builder.buildDelayQueue();
+DistributedDelayQueue&lt;MessageType queue = builder.buildDelayQueue();
 </pre></code>
 
 ## General Usage
