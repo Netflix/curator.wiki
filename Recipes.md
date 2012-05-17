@@ -76,6 +76,13 @@ An implementation of the Distributed Priority Queue ZK recipe.
 </tr>
 
 <tr>
+<td nowrap>[[Distributed Delay Queue]]</td>
+<td>
+An implementation of a Distributed Delay Queue.
+</td>
+</tr>
+
+<tr>
 <td nowrap>[[Simple Distributed Queue]]</td>
 <td>
 A drop-in replacement for the DistributedQueue that comes with the ZK distribution.
