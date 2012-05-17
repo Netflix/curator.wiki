@@ -22,13 +22,13 @@ queuePath - path to store queue
 </pre></code>
 
 <code><pre>
-QueueBuilder<MessageType>    builder = QueueBuilder.builder(client, consumer, serializer, path);
+QueueBuilder&lt;MessageType>    builder = QueueBuilder.builder(client, consumer, serializer, path);
 ... more builder method calls as needed ...
-DistributedPriorityQueue<MessageType queue = builder.buildPriorityQueue(minItemsBeforeRefresh);
+DistributedPriorityQueue&lt;MessageType> queue = builder.buildPriorityQueue(minItemsBeforeRefresh);
 </pre></code>
 
 <code><pre>
-public DistributedPriorityQueue<T> buildPriorityQueue(int minItemsBeforeRefresh)
+public DistributedPriorityQueue&lt;T> buildPriorityQueue(int minItemsBeforeRefresh)
 Build a DistributedPriorityQueue from the current builder values.
 
 When the priority queue detects an item addition/removal, it will stop processing its current list of items and refresh the list. minItemsBeforeRefresh modifies this. It determines the minimum number of items from the active list that will get processed before a refresh.
