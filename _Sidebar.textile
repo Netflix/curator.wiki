@@ -14,6 +14,7 @@ h3. Table of Contents
 ** [[Distributed Queue]]
 ** [[Distributed Id Queue]]
 ** [[Distributed Priority Queue]]
+** [[Distributed Delay Queue]]
 ** [[Simple Distributed Queue]]
 ** [[Barrier]]
 ** [[Double Barrier]]
