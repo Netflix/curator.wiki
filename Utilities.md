@@ -35,3 +35,7 @@ zk.create(nodePath, ...);
 See: <b>[[DistributedQueue|Distributed-Queue]]</b> and <b>[[DistributedPriorityQueue|Distributed-Priority-Queue]]</b>
 
 A queue consumer that provides behavior similar to a the JDK's BlockingQueue. 
+
+## QueueSharder
+
+Due to limitations in ZooKeeper's transport layer, a single queue will break if it has more than 10K-ish items in it. This class provides a facade over multiple distributed queues. It monitors the queues and if any one of them goes over a threshold, a new queue is added. Puts are distributed amongst the queues.
