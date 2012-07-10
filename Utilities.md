@@ -49,3 +49,9 @@ A Utility to delete parent paths of locks, etc. Periodically checks paths added 
 _ChildReaper_
 
 Utility to reap the empty child nodes in a parent node. Periodically calls getChildren() on the node and adds empty nodes to an internally managed Reaper.
+
+*NOTE:* You should consider using LeaderRunner to run the Reapers as they don't need to run in every client.
+
+## LeaderRunner
+
+A utility for running a task one only one instance in a group. Uses a LeaderSelector internally. When leadership is obtained, the task is signaled to run.

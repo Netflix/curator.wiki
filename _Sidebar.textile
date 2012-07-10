@@ -21,7 +21,7 @@ h3. Table of Contents
 ** [[Shared counter]]
 ** [[Distributed Atomic Long]]
 ** [[Path Cache]]
-* [[Utilities]] - Test Server, Test Cluster, ZKPaths, EnsurePath, QueueSharder, Reaper, ChildReaper
+* [[Utilities]] - Test Server, Test Cluster, ZKPaths, EnsurePath, QueueSharder, Reaper, ChildReaper, LeaderRunner
 * [[Tech Notes]]
 * [[Errors]]
 * [[Exhibitor Integration]]
