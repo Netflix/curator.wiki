@@ -54,4 +54,4 @@ Utility to reap the empty child nodes in a parent node. Periodically calls getCh
 
 ## LeaderRunner
 
-A utility for running a task one only one instance in a group. Uses a LeaderSelector internally. When leadership is obtained, the task is signaled to run.
+A utility for running a task on only one instance in a group. Uses a LeaderSelector internally. When leadership is obtained, the task is signaled to run.
