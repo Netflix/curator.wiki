@@ -8,6 +8,7 @@ h3. Table of Contents
 ** [[Leader Latch]]
 ** [[Leader Election]]
 ** [[Shared Reentrant Lock]]
+** [[Shared Lock]]
 ** [[Shared Reentrant Read Write Lock]]
 ** [[Shared Semaphore]]
 ** [[Multi Shared Lock]]

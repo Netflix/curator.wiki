@@ -31,6 +31,13 @@ Fully distributed locks that are globally synchronous, meaning at any snapshot i
 </tr>
 
 <tr>
+<td nowrap>[[Shared Lock]]</td>
+<td>
+Similar to [[Shared Reentrant Lock]] but not reentrant.
+</td>
+</tr>
+
+<tr>
 <td nowrap>[[Shared Reentrant Read Write Lock]]</td>
 <td>
 A re-entrant read/write mutex that works across JVMs. A read write lock maintains a pair of associated locks, one for read-only operations and one for writing. The read lock may be held simultaneously by multiple reader processes, so long as there are no writers. The write lock is exclusive.
