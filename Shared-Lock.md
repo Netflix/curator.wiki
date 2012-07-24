@@ -1,5 +1,5 @@
 ## Description
-Fully distributed locks that are globally synchronous, meaning at any snapshot in time no two clients think they hold the same lock. Note: unlock InterProcessMutex this lock is *not* reentrant.
+Fully distributed locks that are globally synchronous, meaning at any snapshot in time no two clients think they hold the same lock. Note: unlike InterProcessMutex this lock is *not* reentrant.
 
 ## Participating Classes
 * InterProcessSemaphoreMutex
