@@ -2,11 +2,11 @@ You may be trying to integrate a project that uses "ZKClient":https://github.com
 
 h3. Packaging
 
-The ZKClient Bridge is in its own package in Maven Central: curator-x-zkclient-bridge
+The ZKClient Bridge is in its own package in Maven Central: <code>curator-x-zkclient-bridge</code>
 
 h3. Usage
 
-Given a CuratorFramework instance, you can create a bridged ZKClient via:
+Given a <code>CuratorFramework</code> instance, you can create a bridged ZKClient via:
 
 ```java
 ZKClient zkClient = new ZkClient(new CuratorZKClientBridge(curatorInstance, timeout);
