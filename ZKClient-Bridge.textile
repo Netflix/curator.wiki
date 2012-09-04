@@ -1,3 +1,8 @@
 You may be trying to integrate a project that uses "ZKClient":https://github.com/sgroschupf/zkclient and would like a way to use Curator with that project. The ZKClient Bridge accomplishes that. 
 
+Packaging
+The ZKClient Bridge is in its own package in Maven Central: curator-x-zkclient-bridge
+
+
+
 MORE TBD
