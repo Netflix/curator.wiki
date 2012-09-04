@@ -20,7 +20,7 @@ that need to participate in the Curator Service Discovery.</td>
 <tr valign="top">
 <td nowrap>[[ZKClient Bridge]]</td>
 <td>A bridge between Curator and ZKClient. Useful for
-projects that would like to use Curator but don't want to risk ported working code that uses
+projects that would like to use Curator but don't want to risk porting working code that uses
 ZKClient.</td>
 </tr>
 </table>
