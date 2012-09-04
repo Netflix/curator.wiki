@@ -29,4 +29,5 @@ h3. Table of Contents
 * [[Extensions]]
 ** [[Service Discovery]]
 ** [[Service Discovery Server]]
+** [[ZKClient Bridge]]
 * [[Logging and Tracing]]
