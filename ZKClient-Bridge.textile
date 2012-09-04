@@ -9,5 +9,5 @@ h3. Usage
 Given a <code>CuratorFramework</code> instance, you can create a bridged ZKClient via:
 
 ```java
-ZKClient zkClient = new ZkClient(new CuratorZKClientBridge(curatorInstance, timeout);
+ZKClient zkClient = new ZkClient(new CuratorZKClientBridge(curatorInstance, timeout));
 ```
