@@ -17,4 +17,10 @@ The current extensions are:
 <td>A REST server for use with Curator Service Discovery. This server can be used for non-Java applications
 that need to participate in the Curator Service Discovery.</td>
 </tr>
+<tr valign="top">
+<td nowrap>[[ZKClient Bridge]]</td>
+<td>A bridge between Curator and ZKClient. Useful for
+projects that would like to use Curator but don't want to risk ported working code that uses
+ZKClient.</td>
+</tr>
 </table>
