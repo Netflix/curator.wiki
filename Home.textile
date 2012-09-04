@@ -32,3 +32,4 @@ Curator binaries are published to Maven Central. Curator consists of several art
 |com.netflix.curator|curator-test|Contains the TestingServer, the TestingCluster and a few other tools useful for testing.|
 |com.netflix.curator|curator-x-discovery|A Service Discovery implementation built on the Curator Framework.|
 |com.netflix.curator|curator-x-discovery-server|A RESTful server that can be used with Curator Discovery.|
+|com.netflix.curator|curator-x-zkclient-bridge|A bridge between Curator and ZKClient.|
