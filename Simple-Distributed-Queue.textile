@@ -1,3 +1,5 @@
+## *IMPORTANT* - We recommend that you do NOT use ZooKeeper for Queues. Please see [[Tech Note 4]] for details.
+
 h2. Description
 
 A drop-in replacement for the DistributedQueue that comes with the ZK distribution.
