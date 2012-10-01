@@ -1,3 +1,5 @@
+## *IMPORTANT* - We recommend that you do NOT use ZooKeeper for Queues. Please see [[Tech Note 4]] for details.
+
 ## Description
 An implementation of the Distributed Priority Queue ZK recipe.
 
