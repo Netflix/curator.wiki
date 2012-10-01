@@ -1,3 +1,5 @@
+## *IMPORTANT* - We recommend that you do NOT use ZooKeeper for Queues. Please see [Tech Note 4] for details.
+
 ## Description
 This is an alternate version of [[Distributed Queue]] that supports assigning IDs to the items added to the queue. Items put into the queue are guaranteed to be ordered (by means of ZK's PERSISTENT_SEQUENTIAL node). If a single consumer takes items out of the queue, they will be ordered FIFO. If ordering is important, use a LeaderSelector to nominate a single consumer.
 
