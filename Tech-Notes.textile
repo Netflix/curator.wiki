@@ -2,3 +2,4 @@ Various questions, issues, etc. come up from time to time. Answers and workaroun
 
 |[[TN1|Tech Note 1]]|[[ZooKeeper watches are single threaded|Tech Note 1]]|
 |[[TN2|Tech Note 2]]|[[How do I try to lock with InterProcessMutex but return immediately if lock can't be acquired?|Tech Note 2]]|
+|[[TN3|Tech Note 3]]|[[Dealing with session failure|Tech Note 3]]|
