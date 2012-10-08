@@ -1,8 +1,8 @@
-h1. Learn ZooKeeper
+h2. Learn ZooKeeper
 
 Curator users are assumed to know ZooKeeper. A good place to start is here: [[http://zookeeper.apache.org/doc/trunk/zookeeperStarted.html]]
 
-h1. Using Curator
+h2. Using Curator
 
 The Curator JARs are available from Maven Central. The various artifacts are listed here: [[https://github.com/Netflix/curator/wiki]]. Users of Maven, Gradle, Ant, etc. can easily include Curator into their build script.
 
