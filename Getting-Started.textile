@@ -40,4 +40,19 @@ The benefit here is that Curator manages the ZooKeeper connection and will retry
 
 h2. Recipes
 
-ssss
+A distributed lock:
+
+```java
+InterProcessMutex lock = new InterProcessMutex(client, lockPath);
+if ( lock.acquire(maxWait, waitUnit) ) 
+{
+    try 
+    {
+        // do some work inside of the critical section here
+    }
+    finally
+    {
+        lock.release();
+    }
+}
+```
