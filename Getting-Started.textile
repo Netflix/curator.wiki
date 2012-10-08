@@ -12,7 +12,7 @@ h2. Getting a Connection
 
 Curator uses [[Fluent Style|http://en.wikipedia.org/wiki/Fluent_interface]]. If you haven't used this before, it might seem odd so it's suggested that you familiarize yourself with the style.
 
-Curator connection instances are allocated from the <code>CuratorFrameworkFactory</code>. You only need *one* Curator object for each ZooKeeper cluster you are connecting to:
+Curator connection instances (<code>CuratorFramework</code>) are allocated from the <code>CuratorFrameworkFactory</code>. You only need *one* <code>CuratorFramework</code> object for each ZooKeeper cluster you are connecting to:
 
 ```java
 CuratorFrameworkFactory.newClient(zookeeperConnectionString, retryPolicy)
