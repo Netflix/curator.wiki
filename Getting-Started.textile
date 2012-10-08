@@ -8,3 +8,22 @@ The Curator JARs are available from Maven Central. The various artifacts are lis
 
 Most users will want to use one of Curator's pre-built recipes. So, the <code>curator-recipes</code> is the correct artifact to use. If you only want a wrapper around ZooKeeper that adds connection management and retry policies, use <code>curator-framework</code>.
 
+h2. Getting a Connection
+
+Curator uses [[Fluent Style|http://en.wikipedia.org/wiki/Fluent_interface]]. If you haven't used this before, it might seem odd so it's suggested that you familiarize yourself with the style.
+
+Curator connection instances are allocated from the <code>CuratorFrameworkFactory</code>. You only need *one* Curator object for each ZooKeeper cluster you are connecting to:
+
+```java
+CuratorFrameworkFactory.newClient(zookeeperConnectionString, retryPolicy)
+```
+
+This will create a connection to a ZooKeeper cluster using default values. The only thing that you need to specify is the retry policy. For most cases, you should use:
+
+```java
+RetryPolicy retryPolicy = new ExponentialBackoffRetry(1000, 3)
+CuratorFramework client = CuratorFrameworkFactory.newClient(zookeeperConnectionString, retryPolicy);
+client.start();
+```
+
+The client must be started (and closed when no longer needed).
