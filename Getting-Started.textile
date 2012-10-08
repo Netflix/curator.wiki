@@ -27,3 +27,17 @@ client.start();
 ```
 
 The client must be started (and closed when no longer needed).
+
+h2. Calling ZooKeeper Directly
+
+Once you have a CuratorFramework instance, you can make direct calls to ZooKeeper in a similar way to using the raw <code>ZooKeeper</code> object provided in the ZooKeeper distribution. E.g.:
+
+```java
+client.create().forPath("/my/path", myData)
+```
+
+The benefit here is that Curator manages the ZooKeeper connection and will retry operations if there are connection problems.
+
+h2. Recipes
+
+ssss
