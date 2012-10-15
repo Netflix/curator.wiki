@@ -1,7 +1,12 @@
+h2. Integrations
+* Galaxy: [[http://puniverse.github.com/galaxy/about.html]]
+* Storm: [[https://github.com/nathanmarz/storm]]
+
+h2. Blogs/Pages
+
 * Netflix Curator for Zookeeper: [[http://www.youtube.com/watch?v=8e9bnaPw5RI]]
 * Introduction to ZooKeeper - TriHUG May 22, 2012: [[http://www.slideshare.net/mumrah/introduction-to-zookeeper-trihug-may-22-2012]]
 * Configuring the Cluster Component: [[http://puniverse.github.com/galaxy/manual/config/config-cluster.html]]
 * Using Netflix Curator for Service Discovery: [[http://blog.palominolabs.com/2012/08/14/using-netflix-curator-for-service-discovery/]]
-* Storm: [[https://github.com/nathanmarz/storm]]
 * Stay in sync with Apache Zookeeper: [[http://funnel.hasgeek.com/rootconf/338-stay-in-sync-with-apache-zookeeper]]
 * Lesson in Distributed Computing with Apache ZooKeeper (German): [[http://www.java-forum-stuttgart.de/jfs/2012/folien/A6.pdf]]
