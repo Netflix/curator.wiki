@@ -1,6 +1,7 @@
 h3. Table of Contents
 * "Curator":https://github.com/Netflix/curator/wiki
 * "Javadoc":http://netflix.github.com/curator/doc/
+* "Coverage Report":http://netflix.github.com/curator/coverage/index.html
 * [[Getting Started]]
 * [[Examples|https://github.com/Netflix/curator/tree/master/curator-examples/src/main/java]]
 * [[FAQ]]
