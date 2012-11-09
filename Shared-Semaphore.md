@@ -8,14 +8,14 @@ If a SharedCountReader is not used, no internal checks are done to prevent Proce
 The various acquire methods return Lease objects that represent acquired leases. Clients must take care to close lease objects (ideally in a <code>finally</code> block) else the lease will be lost. However, if the client session drops (crash, etc.), any leases held by the client are automatically closed and made available to other clients.
 
 ## Participating Classes
-* InterProcessSemaphore
+* InterProcessSemaphoreV2
 * Lease
 * SharedCountReader
 
 ## Usage
-### Creating an InterProcessSemaphore
+### Creating an InterProcessSemaphoreV2
 <code><pre>
-public InterProcessSemaphore(CuratorFramework client,
+public InterProcessSemaphoreV2(CuratorFramework client,
                              String path,
                              int numberOfLeases)
 Parameters:
@@ -25,7 +25,7 @@ numberOfLeases - the number of leases allowed by this semaphore
 </pre></code>
 
 <code><pre>
-public InterProcessSemaphore(CuratorFramework client,
+public InterProcessSemaphoreV2(CuratorFramework client,
                              String path,
                              SharedCountReader count)
 Parameters:
