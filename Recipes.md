@@ -142,6 +142,13 @@ Path caches in the Curator Framework are provided by the PathChildrenCache class
 </td>
 </tr>
 
+<tr>
+<td nowrap>[[Node Cache]]</td>
+<td>
+A utility that attempts to keep the data from a node locally cached. This class will watch the node, respond to update/create/delete events, pull down the data, etc. You can register a listener that will get notified when changes occur.
+</td>
+</tr>
+
 <tr><td colspan="2"></td></tr>
 
 </table>
