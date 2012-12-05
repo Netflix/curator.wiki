@@ -1,4 +1,4 @@
-ZooKeeper makes a very bad Queue source
+ZooKeeper makes a very bad Queue source.
 
 The ZooKeeper recipes page lists Queues as a possible use-case for ZooKeeper. Curator includes several Queue recipes. In our experience, however, it is a bad idea to use ZooKeeper as a Queue:
 
