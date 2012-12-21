@@ -106,3 +106,6 @@ CuratorFramework    client = CuratorFrameworkFactory.builder().namespace("MyApp"
 client.create().forPath("/test", data);
 // node was actually written to: "/MyApp/test"
 </pre></code>
+
+## Temporary Connections
+For temporary connections over unreliable networks, a limited feature [[Temporary Framework]] is available.
