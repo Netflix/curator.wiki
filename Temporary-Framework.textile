@@ -5,3 +5,30 @@ This is based on an idea mentioned in a post by Camille Fournier: <a href="http:
 h3. Creating a CuratorTempFramework
 
 CuratorTempFramework instances are created via the CuratorFrameworkFactory just like normal CuratorFramework instances. However, instead of calling the @build()@ method, call @buildTemp()@. @buildTemp()@ creates a CuratorTempFramework instance that closes itself after 3 minutes of inactivity. There is an alternate version of @buildTemp()@ that allows you to specify the inactivity period.
+
+h3. Limited API
+
+CuratorTempFramework instances provide the following methods:
+
+```java
+    /**
+     * Stop the client
+     */
+    public void     close();
+
+    /**
+     * Start a transaction builder
+     *
+     * @return builder object
+     * @throws Exception errors
+     */
+    public CuratorTransaction inTransaction() throws Exception;
+
+    /**
+     * Start a get data builder
+     *
+     * @return builder object
+     * @throws Exception errors
+     */
+    public TempGetDataBuilder getData() throws Exception;
+```
