@@ -22,6 +22,31 @@ cacheData - if true, node contents are cached in addition to the stat
 ## General Usage
 The cache must be started by calling <code>start()</code>. Call <code>close()</code> when you are through with the cache.
 
+There are two versions of @start()@. The no-arg version gives default behavior. The other version takes an enumeration that allows you to control how the initial cache is warmed:
+
+```java
+public enum StartMode
+{
+    /**
+     * cache will _not_ be primed. i.e. it will start empty and you will receive
+     * events for all nodes added, etc.
+     */
+    NORMAL,
+
+    /**
+     * {@link PathChildrenCache#rebuild() will be called before this method returns in
+     * order to get an initial view of the node.
+     */
+    BUILD_INITIAL_CACHE,
+
+    /**
+     * After cache is primed with initial values (in the background) a
+     * {@link PathChildrenCacheEvent.Type#INITIALIZED} will be posted
+     */
+    POST_INITIALIZED_EVENT
+}
+```
+
 At any time, call <code>getCurrentData()</code> to get the current state of the cache. You can also register to be notified when a change occurs by calling <code>getListenable()</code> and then:
 <code><pre>
 public void addListener(PathChildrenCacheListener listener)
