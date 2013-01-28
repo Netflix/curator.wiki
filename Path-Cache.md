@@ -41,7 +41,7 @@ public enum StartMode
 
     /**
      * After cache is primed with initial values (in the background) a
-     * {@link PathChildrenCacheEvent.Type#INITIALIZED} will be posted
+     * PathChildrenCacheEvent.Type.INITIALIZED event will be posted
      */
     POST_INITIALIZED_EVENT
 }
