@@ -22,7 +22,7 @@ cacheData - if true, node contents are cached in addition to the stat
 ## General Usage
 The cache must be started by calling <code>start()</code>. Call <code>close()</code> when you are through with the cache.
 
-There are two versions of @start()@. The no-arg version gives default behavior. The other version takes an enumeration that allows you to control how the initial cache is warmed:
+There are two versions of <code>start()</code>. The no-arg version gives default behavior. The other version takes an enumeration that allows you to control how the initial cache is warmed:
 
 ```java
 public enum StartMode
