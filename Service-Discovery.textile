@@ -52,6 +52,8 @@ In order to allocate a ServiceProvider, you must have a ServiceDiscovery. It is 
 
 You must call <code>start()</code> on the object and, when done with it, call <code>close()</code>.
 
+<hr>
+
 h3. Low Level APIs
 
 The ServiceProvider API is all you should need for most purposes. However, for finer grained control, you can use these methods:
