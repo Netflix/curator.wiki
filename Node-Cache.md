@@ -1,5 +1,5 @@
 ## Description
-A Path Cache is used to watch a ZNode. Whenever a child is added, updated or removed, the Path Cache will change its state to contain the current set of children, the children's data and the children's state.
+A Node Cache is used to watch a ZNode. Whenever the data is modified or the ZNode is deleted, the Node Cache will change its state to contain the current data (or null if ZNode was deleted).
 
 ## Participating Classes
 * NodeCache
@@ -7,7 +7,7 @@ A Path Cache is used to watch a ZNode. Whenever a child is added, updated or rem
 * ChildData
 
 ## Usage
-### Creating a PathChildrenCache
+### Creating a NodeChildrenCache
 <code><pre>
 public NodeCache(CuratorFramework client,
                          String path)
