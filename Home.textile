@@ -1,3 +1,5 @@
+!http://netflix.github.com/curator/curator.png(Curator)!
+
 h1. What is Curator?
 
 Curator _n ˈkyoor͝ˌātər_: a keeper or custodian of a museum or other collection - A ZooKeeper Keeper.
