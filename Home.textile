@@ -1,5 +1,9 @@
 !http://netflix.github.com/curator/curator.png(Curator)!
 
+h1. IMPORTANT NOTE!!!
+
+Curator is in the process of moving to Apache. This Github site will stay open until the move is complete. Please open any new issues on the Apache Jira for Curator
+
 h1. What is Curator?
 
 Curator _n ˈkyoor͝ˌātər_: a keeper or custodian of a museum or other collection - A ZooKeeper Keeper.
