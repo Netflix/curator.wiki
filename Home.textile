@@ -4,4 +4,6 @@ h1. Moved to Apache
 
 Curator is now Apache Curator. Please see [[http://curator.incubator.apache.org]].
 
+h2. ZKClient-Bridge
+
 [[ZKClient-Bridge]]
