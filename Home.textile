@@ -2,4 +2,4 @@
 
 h1. Moved to Apache
 
-Curator is not Apache Curator. Please see [[http://curator.incubator.apache.org]].
+Curator is now Apache Curator. Please see [[http://curator.incubator.apache.org]].
