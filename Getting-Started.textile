@@ -21,7 +21,7 @@ CuratorFrameworkFactory.newClient(zookeeperConnectionString, retryPolicy)
 This will create a connection to a ZooKeeper cluster using default values. The only thing that you need to specify is the retry policy. For most cases, you should use:
 
 ```java
-RetryPolicy retryPolicy = new ExponentialBackoffRetry(1000, 3)
+RetryPolicy retryPolicy = new ExponentialBackoffRetry(1000, 3);
 CuratorFramework client = CuratorFrameworkFactory.newClient(zookeeperConnectionString, retryPolicy);
 client.start();
 ```
