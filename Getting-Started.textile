@@ -83,4 +83,4 @@ selector.start();
 
 h2. Examples
 
-Examples of Curator usage can be found here: [[https://github.com/Netflix/curator/tree/master/curator-examples/src/main/java]]
+Examples of Curator usage can be found here: [[https://github.com/apache/curator/tree/master/curator-examples/src/main/java]]
